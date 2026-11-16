@@ -97,6 +97,8 @@ button.tag[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
 .frame.tall{aspect-ratio:4/3}
 .block.tool{grid-column:1/-1}
 .blocks:has(.tool) .block{grid-column:1/-1}
+.blocks.lead{max-width:960px;margin:var(--s8) auto 0}
+.blocks.lead .block{grid-column:1/-1}
 .toolframe{aspect-ratio:auto;height:88vh;min-height:560px;background:#14161a}
 .go{position:relative;display:flex;align-items:flex-end;aspect-ratio:16/9;border:1px solid var(--rule);border-radius:var(--r-media);overflow:hidden;text-decoration:none;color:var(--on-brand);padding:var(--s6)}
 .go.tall{aspect-ratio:4/3}
@@ -334,7 +336,7 @@ const POSTS = [
       { fig: { src:"images/capability-complexity-line.svg", num:"Figure 1", title:"My Proposed Relationship Between Capability and Interface Complexity in Creative-Specific Software", alt:"A straight line rising from super simple, with low capability and low interface complexity, to super complex, with high capability and high interface complexity.", note:"A proposal by the author, informally reasoned rather than measured. Each step up in capability is shown as costing an equal step up in interface complexity." } },
       "A really cool blog to read on this is “The Complexity of Simplicity in UI/UX Design” (Mayka, 2022), which describes ways to make a UI as simple to use as possible while still maintaining lots of complexity."
     ], media:[] },
-  { id:"the-project", week:null, mark:"★", subject:"Technology in Music Education", title:"The Project", status:"published", colour:"orange", image:"images/music-controller-blueprint.jpg",
+  { id:"the-project", week:null, mark:"★", pin:true, videoFirst:true, subject:"Technology in Music Education", title:"The Project", status:"published", colour:"orange", image:"images/music-controller-blueprint.jpg",
     tags:["Final project","Raspberry Pi","MIDI","AI"],
     body:[
       "This is a YouTube video explaining my tech project. After my presentation, I was given some areas of feedback to keep working on, the main one being: “How could a teacher use this?” I’ve thought a lot about how this could be brought into the classroom. While I genuinely think it has incredible possibilities for giving students an easy way into music, the economic incentives aren’t there, especially for individual music teachers without economies of scale. Perhaps open source and incredible Chinese manufacturing could make this a unique, paradigm-shifting moment, in which ‘vibe-coded’ musical experiences could be added for students. Or perhaps, as LLMs lower the intelligence bottleneck, market forces will respond by lowering the costs of 3D printing, customisable chip manufacturing and other resources. This is why I’ve come to the conclusion that, despite the current move away from laptops, MIDI controllers running through HTML files seem to be the way forward.",
@@ -684,7 +686,7 @@ function filterBar(){
 }
 function homeGrid(){
   if (homeTab === "videos") return `<div class="grid flush blocks-grid">${allVideos().map(v=>mediaBlock(v.m,v.c).replace('class="block"','class="card block"')).join("")}</div>`;
-  const list = POSTS.filter(p => subject==="All" || p.subject===subject);
+  const list = POSTS.filter(p => subject==="All" || p.subject===subject).sort((a,b) => !!b.pin - !!a.pin); // pinned posts first
   return `${filterBar()}<div class="grid${filterBar()?"":" flush"}">${list.map(card).join("")}</div>`;
 }
 
@@ -714,14 +716,16 @@ function viewPost(p){
   const body = p.body.length ? `<div class="prose">${p.body.map(t=>t.fig ? figure(t.fig) : `<p>${esc(t)}</p>`).join("")}</div>`
     : (p.status==="published" && p.media.length) ? "" : `<div class="soon"><span class="badge paper">Coming soon</span>The written review for ${esc(weekName(p))} is on its way.</div>`;
   const rank = m => m.type==="scores" ? -1 : m.type==="youtube" ? 0 : m.type==="reading" ? 0.5 : m.type==="soon" ? 2 : m.type==="source" ? 3 : 1;
-  const ordered = [...p.media].sort((a,b)=>rank(a)-rank(b));
-  const media = p.media.length ? `<div class="blocks">${ordered.map((m,k)=>mediaBlock(m, k ? COLOURS[(COLOURS.indexOf(p.colour)+1)%4] : p.colour)).join("")}</div>` : "";
+  const lead = p.videoFirst ? p.media.filter(m=>m.type==="youtube") : [];
+  const ordered = p.media.filter(m=>!lead.includes(m)).sort((a,b)=>rank(a)-rank(b));
+  const leadBlock = lead.length ? `<div class="blocks lead">${lead.map(m=>mediaBlock(m, p.colour)).join("")}</div>` : "";
+  const media = ordered.length ? `<div class="blocks">${ordered.map((m,k)=>mediaBlock(m, k ? COLOURS[(COLOURS.indexOf(p.colour)+1)%4] : p.colour)).join("")}</div>` : "";
   return `<article class="post"><div class="wrap">
     <div class="band bg-${p.colour}">${p.image?`<img class="duo" src="${esc(p.image)}" alt="">`:`<svg class="band-art" viewBox="0 0 280 280" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">${ART[p.id]||""}</svg>`}<span class="numeral">${markOf(p)}</span></div>
     <div class="kicker"><span>${esc(weekName(p))}</span>${badgeFor(p)}</div>
     <h1>${esc(p.title)}</h1>
     <div class="crumbs" style="margin-top:var(--s6)">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}<span class="tag">${esc(p.subject)}</span></div>
-    ${body}${media}
+    ${leadBlock}${body}${media}
     ${(prev||next)?"":"<!--"}<nav class="pager" aria-label="More posts">
       ${prev?`<a href="#${prev.id}"><small>← ${esc(weekName(prev))}</small><b>${esc(prev.title)}</b></a>`:`<span></span>`}
       ${next?`<a class="next" href="#${next.id}"><small>${esc(weekName(next))} →</small><b>${esc(next.title)}</b></a>`:`<span></span>`}
