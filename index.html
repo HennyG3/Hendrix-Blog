@@ -336,7 +336,7 @@ const POSTS = [
       { fig: { src:"images/capability-complexity-line.svg", num:"Figure 1", title:"My Proposed Relationship Between Capability and Interface Complexity in Creative-Specific Software", alt:"A straight line rising from super simple, with low capability and low interface complexity, to super complex, with high capability and high interface complexity.", note:"A proposal by the author, informally reasoned rather than measured. Each step up in capability is shown as costing an equal step up in interface complexity." } },
       "A really cool blog to read on this is “The Complexity of Simplicity in UI/UX Design” (Mayka, 2022), which describes ways to make a UI as simple to use as possible while still maintaining lots of complexity."
     ], media:[] },
-  { id:"the-project", week:null, mark:"★", pin:true, videoFirst:true, subject:"Technology in Music Education", title:"The Project", status:"published", colour:"orange", image:"images/music-controller-blueprint.jpg",
+  { id:"the-project", week:null, mark:"★", label:"Final Project", pin:true, videoFirst:true, subject:"Technology in Music Education", title:"The Project", status:"published", colour:"orange", image:"images/music-controller-blueprint.jpg",
     tags:["Final project","Raspberry Pi","MIDI","AI"],
     body:[
       "This is a YouTube video explaining my tech project. After my presentation, I was given some areas of feedback to keep working on, the main one being: “How could a teacher use this?” I’ve thought a lot about how this could be brought into the classroom. While I genuinely think it has incredible possibilities for giving students an easy way into music, the economic incentives aren’t there, especially for individual music teachers without economies of scale. Perhaps open source and incredible Chinese manufacturing could make this a unique, paradigm-shifting moment, in which ‘vibe-coded’ musical experiences could be added for students. Or perhaps, as LLMs lower the intelligence bottleneck, market forces will respond by lowering the costs of 3D printing, customisable chip manufacturing and other resources. This is why I’ve come to the conclusion that, despite the current move away from laptops, MIDI controllers running through HTML files seem to be the way forward.",
@@ -585,7 +585,7 @@ function fitFrame(f){
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const WORDS = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen"];
-const weekName = p => p.week != null ? "Week " + (WORDS[p.week] || p.week) : p.subject;
+const weekName = p => p.week != null ? "Week " + (WORDS[p.week] || p.week) : (p.label || p.subject);
 const PAGES = [["home","Posts"],["videos","Videos"],["about","About"],["bibliography","Bibliography"]];
 const COLOURS = ["orange","cyan","green","night"];
 let homeTab = "posts", subject = "All";
