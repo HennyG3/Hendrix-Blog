@@ -94,6 +94,12 @@ button.tag[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
 .prose h4{font-family:var(--grotesk);font-size:15px;line-height:20px;margin:var(--s6) 0 var(--s2)}
 .prose ul{margin:0 0 1em;padding-left:1.3em}
 .prose li{margin:0 0 .35em}
+.photo-spread{display:block;width:min(1120px,calc(100vw - 32px));margin:var(--s12) 0 var(--s12) 50%;transform:translateX(-50%)}
+.photo-spread .g-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.photo-spread img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2;border-radius:var(--r-media);border:1px solid var(--rule)}
+.photo-spread img:first-child{grid-column:1/-1;aspect-ratio:16/8}
+.photo-spread figcaption{font-family:var(--grotesk);font-size:13px;color:var(--ink-muted);margin-top:var(--s3);text-align:center}
+@media (max-width:600px){.photo-spread .g-grid{grid-template-columns:1fr}.photo-spread img:first-child{aspect-ratio:3/2}}
 .soon{max-width:65ch;margin:var(--s12) auto 0;display:flex;gap:var(--s3);align-items:center;color:var(--ink-muted);font-size:15px}
 .blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule);margin-top:var(--s12)}
 .block{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4);min-width:0}
@@ -354,10 +360,15 @@ const POSTS = [
     media:[ { type:"youtube", label:"YouTube Video", id:"bCB4oluplpA" }, { type:"reading", id:"review-hooked" } ] },
 
   /* ---- Harmony and Arranging ---- */
-  { id:"jazz-arranging", week:null, mark:"♭", label:"Guide", subject:"Harmony and Arranging", title:"Jazz Arranging (Big Band)", status:"published", colour:"cyan", image:"",
+  { id:"jazz-arranging", week:null, mark:"♭", label:"Guide", videoFirst:true, subject:"Harmony and Arranging", title:"Jazz Arranging (Big Band)", status:"published", colour:"cyan", image:"images/big-band-rehearsal-bw-1.jpg",
     tags:["Big band","Arranging","Harmony","Sibelius"],
     body:[
       "This post captures the work done in the final semester of Harmony and Arranging. As the last of four semesters, it also explains how foundational jazz arrangements work and how they could be brought into classroom teaching. It follows two assignments: the mid-semester vocal arrangement and the do-what-you-want big band arrangement. Along the way, it covers smaller skills and ideas from the course, compositional workflows in notation software, jazz-specific arranging styles, and writing music that is easy for players to understand. This isn’t a week-by-week blog, but rather a guide and map of what I’ve learnt over the past two years and how I see specific ideas. All the ideas presented were learnt through curriculum designed at the Sydney Conservatorium of Music by Andrew Robertson and others.",
+      { gallery: { caption:"Rehearsing my big band chart.", photos:[
+        { src:"images/big-band-rehearsal-colour.jpg", alt:"The big band in rehearsal, with the conductor at the front, the saxophone section in front and piano, bass, drums and trumpets behind." },
+        { src:"images/big-band-rehearsal-bw-1.jpg", alt:"Black-and-white photo of the conductor standing at the music stand, talking to the band." },
+        { src:"images/big-band-rehearsal-bw-2.jpg", alt:"Black-and-white photo of the conductor facing the saxophone section from the side of the hall." }
+      ] } },
 
       { h2:"Instruments" },
       "One of the largest and most obvious components of big band music is its textural and timbral quality. Without getting into music history or debates around conventions, most big bands are made up of two groups: the small band and the big band. The small band is the rhythm section and soloists, as they provide the core harmonic language underneath the piece. This also means a lot of writing for big band can be transferred to smaller groups, and vice versa. The big band itself is made up of three sections: the woodwinds, the high brass and the low brass, or more simply, the saxes, trumpets and trombones. When they’re not soloing, they provide backing figures or harmonise specific melodic ideas.",
@@ -472,7 +483,7 @@ const POSTS = [
 
       { h2:"AI Writing Disclosure" },
       "This post is my own work. Claude (Anthropic, 2026) was used only to fix up my writing: spelling, grammar and clarity, plus formatting for the blog. Figures 1–5 were generated using Gemini (Google, 2026), and Figures 6–10 were written by me in Sibelius."
-    ], media:[] },
+    ], media:[ { type:"youtube", label:"YouTube Video", id:"SM0Py_inMNE" } ] },
 
   /* ---- KIME: Key Ideas in Music Education ----
      Short write-ups of each weekly reflection; the full reflection lives on the e-portfolio (the "source" link). */
@@ -843,7 +854,7 @@ const figure = f => `<figure class="rfig">${f.num?`<figcaption class="rfig-num">
 
 function viewPost(p){
   const same = POSTS.filter(x => x.subject === p.subject), i = same.indexOf(p), prev = same[i-1], next = same[i+1];
-  const body = p.body.length ? `<div class="prose">${p.body.map(t=>t.fig ? figure(t.fig) : t.h2 ? `<h2>${esc(t.h2)}</h2>` : t.h3 ? `<h3>${esc(t.h3)}</h3>` : t.h4 ? `<h4>${esc(t.h4)}</h4>` : t.list ? `<ul>${t.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(t)}</p>`).join("")}</div>`
+  const body = p.body.length ? `<div class="prose">${p.body.map(t=>t.fig ? figure(t.fig) : t.h2 ? `<h2>${esc(t.h2)}</h2>` : t.h3 ? `<h3>${esc(t.h3)}</h3>` : t.h4 ? `<h4>${esc(t.h4)}</h4>` : t.gallery ? `<figure class="photo-spread"><div class="g-grid">${t.gallery.photos.map(g=>`<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">`).join("")}</div>${t.gallery.caption?`<figcaption>${esc(t.gallery.caption)}</figcaption>`:""}</figure>` : t.list ? `<ul>${t.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(t)}</p>`).join("")}</div>`
     : (p.status==="published" && p.media.length) ? "" : `<div class="soon"><span class="badge paper">Coming soon</span>The written review for ${esc(weekName(p))} is on its way.</div>`;
   const rank = m => m.type==="scores" ? -1 : m.type==="youtube" ? 0 : m.type==="reading" ? 0.5 : m.type==="soon" ? 2 : m.type==="source" ? 3 : 1;
   const lead = p.videoFirst ? p.media.filter(m=>m.type==="youtube") : [];
