@@ -89,6 +89,11 @@ button.tag[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
 .prose{max-width:65ch;margin:var(--s12) auto 0}
 .prose p{margin:0 0 1em}
 .prose p:first-child::first-letter{font-weight:600;font-size:3.4em;float:left;line-height:.85;padding:.06em .08em 0 0}
+.prose h2{font-size:32px;line-height:38px;letter-spacing:-.01em;margin:var(--s12) 0 var(--s4)}
+.prose h3{font-size:22px;line-height:28px;margin:var(--s8) 0 var(--s3)}
+.prose h4{font-family:var(--grotesk);font-size:15px;line-height:20px;margin:var(--s6) 0 var(--s2)}
+.prose ul{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:0 0 .35em}
 .soon{max-width:65ch;margin:var(--s12) auto 0;display:flex;gap:var(--s3);align-items:center;color:var(--ink-muted);font-size:15px}
 .blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule);margin-top:var(--s12)}
 .block{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4);min-width:0}
@@ -348,6 +353,127 @@ const POSTS = [
     ],
     media:[ { type:"youtube", label:"YouTube Video", id:"bCB4oluplpA" }, { type:"reading", id:"review-hooked" } ] },
 
+  /* ---- Harmony and Arranging ---- */
+  { id:"jazz-arranging", week:null, mark:"♭", label:"Guide", subject:"Harmony and Arranging", title:"Jazz Arranging (Big Band)", status:"published", colour:"cyan", image:"",
+    tags:["Big band","Arranging","Harmony","Sibelius"],
+    body:[
+      "This post captures the work done in the final semester of Harmony and Arranging. As the last of four semesters, it also explains how foundational jazz arrangements work and how they could be brought into classroom teaching. It follows two assignments: the mid-semester vocal arrangement and the do-what-you-want big band arrangement. Along the way, it covers smaller skills and ideas from the course, compositional workflows in notation software, jazz-specific arranging styles, and writing music that is easy for players to understand. This isn’t a week-by-week blog, but rather a guide and map of what I’ve learnt over the past two years and how I see specific ideas. All the ideas presented were learnt through curriculum designed at the Sydney Conservatorium of Music by Andrew Robertson and others.",
+
+      { h2:"Instruments" },
+      "One of the largest and most obvious components of big band music is its textural and timbral quality. Without getting into music history or debates around conventions, most big bands are made up of two groups: the small band and the big band. The small band is the rhythm section and soloists, as they provide the core harmonic language underneath the piece. This also means a lot of writing for big band can be transferred to smaller groups, and vice versa. The big band itself is made up of three sections: the woodwinds, the high brass and the low brass, or more simply, the saxes, trumpets and trombones. When they’re not soloing, they provide backing figures or harmonise specific melodic ideas.",
+
+      { h3:"The Rhythm Section" },
+      "The rhythm section is made up of drums, piano or keyboard, electric or acoustic bass, and sometimes guitar. As always, this depends on the composition and the group you’re working with; I’ve seen school big bands with three guitarists, one drummer, electric bass and no piano. Their role is twofold: first, to provide the harmonic foundation of the piece, and second, to establish its stylistic features. Sometimes they also add unique tonal colours to whole ensemble passages, such as the guitar playing with the saxophones or the bass playing with the trombones. Chordal rhythm section players are typically given great freedom to ‘comp’, or accompany, the piece. They are given chord symbols and slashes, and choose the voicings and rhythms themselves. Figure 1 shows how a piano player is given a set of slashes and chords to accompany over; note that there are very few written notes, mostly just harmonic information. Also note that the comping style is written as ‘Fast Swing’.",
+      { fig: { src:"images/jazz-fig-1.png", num:"Figure 1", title:"A Piano Comping Part With Slashes and Chord Symbols", alt:"Two bars of piano part marked Fast Swing, with slashes in the right hand under the chords Dm7, G7, Cmaj7 and A7alt, and a walking bass line in the left hand.", note:"Image generated using Gemini (Google, 2026)." } },
+      "As always with big band, this isn’t always the case. Pieces sometimes have the chords written out, but more often they have rhythmic figures, also called ‘hits’, which players must play using the chords. This is often done to add rhythmic variety to the piece. Figure 2 shows a set of hits written for a guitar player; notice the slash noteheads.",
+      { fig: { src:"images/jazz-fig-2.png", num:"Figure 2", title:"Rhythmic Hits Written for Guitar", alt:"Two bars of guitar rhythm written with slash noteheads under the chords Fmaj7, Dm7, Gm7 and C7.", note:"Image generated using Gemini (Google, 2026)." } },
+
+      { h3:"Drums" },
+      "Drumming is an interesting craft, to say the least, and the drum part is often the worst-written part in a big band chart. I believe this is because drumming is so unlike other instruments that composers and arrangers are too scared to attempt it, and because good drummers make a bad part sound good, while bad drummers make a good part sound bad. I have learnt a set of foundational ideas for big band drum notation:",
+      { list:[
+        "Write beats like Figure 3, with x noteheads for cymbals and round noteheads for everything else: the E at the bottom of the staff is the kick and the C higher up is the snare. Then specify the style you want.",
+        "Don’t write drum fills, just hits. Drummers can figure out what to play, because a written fill will either be too complicated to notate or really boring. Figure 4 shows how to write hits for drums.",
+        "Show the structure, through repeats, double bar lines or written words.",
+        "Finally, drummers don’t play exactly what you write. Usually, a drummer looks at a chart, says “yeah, right!” and laughs."
+      ] },
+      { fig: { src:"images/jazz-fig-3.png", num:"Figure 3", title:"A Medium Swing Drum Beat", alt:"Two bars of drum notation marked Medium Swing, with x noteheads for the ride cymbal and hi-hat and round noteheads for the kick and snare.", note:"Image generated using Gemini (Google, 2026)." } },
+      { fig: { src:"images/jazz-fig-4.png", num:"Figure 4", title:"Ensemble Hits Written for Drums", alt:"Two bars of slashes on a percussion staff with accented ensemble hit rhythms written above.", note:"Image generated using Gemini (Google, 2026)." } },
+
+      { h3:"The Horn Section" },
+      "As mentioned earlier, the horn section is made up of three smaller sections of four to five players each. These are usually the saxophones or woodwinds, with two altos, two tenors and one baritone; the trumpets or high brass, usually just four trumpets; and the trombones or low brass, usually three trombones and one bass trombone. Big band-specific voicing is covered in more depth later; this section is about the particular instruments. At a beginner level there’s a common understanding that chair 1 is more important than chair 2, and so on. While I’m sure this is accurate for traditional orchestras, jazz chairs are more specialised. Chair 1 is typically reserved for high lead lines, say, the blasting trumpet. Chair 2 is the melodic player and soloist: they take the solos and are the star of the show. Chair 3 (and 4 for saxophones) holds the colour tones and is critical for spelling specific voicings in the orchestration. Finally, chairs 4 and 5 are typically specialised players and instruments (baritone sax and bass trombone) who play the bottom notes of the chords. Chairs 1 and 2 usually sit in the middle, with the others around them. I’ve personally seen the baritone sit on the opposite side from the rhythm section, but it’s always different. It’s also common to see the second chairs sit on the side so they can easily go downstage to solo.",
+
+      { h4:"The Trumpets" },
+      "Trumpet was my first instrument. It’s a B♭ instrument with a solid range from the A below middle C to the A on the first ledger line above the staff; this was about the range I was comfortable with by Year 8, and I was a pretty average player. At a professional level it can go up to a top G and down to a low G♯; however, it gets very loud up top and quiet down low. Trumpets also have mutes: straight mutes, which give a buzzy sound, and Harmon mutes, which give that classic American jazz trumpet sound, often played by Miles Davis in the late 1950s and early 1960s.",
+      "Trumpeters also often double on flugelhorn, which has a similar range but is built for a more mellow, warm register lower on the instrument. I see it as somewhere in between a trombone and a trumpet.",
+
+      { h4:"The Saxophones" },
+      "Saxophones are the most powerful instruments in the big band: the violins of jazz. They’re given the fast lines that no one else can play. Saxophones share almost the same written range: soprano, alto and tenor sax all run from B♭3 to F♯6 (written), and baritone sax goes from a low A up to F♯. In my own experience, saxophones sound fairly similar up and down the instrument, though the middle range is generally best.",
+      "Saxophonists also double on instruments like flute, clarinet and soprano saxophone, and I’m sure many other woodwinds.",
+
+      { h4:"The Trombones" },
+      "I find trombones are loved by jazz musicians more than other instruments. I think this is because they mostly serve an accompanying role while having a much higher register than they initially let on, which gives jazz musicians a cool ‘insider knowledge’ that others don’t have. Trombone also happens to be an instrument whose range opens up dramatically the better the player is. The Timbre and Orchestration Resource (n.d.) has a really good sheet on ranges for different playing levels. An elementary player can play from the G at the bottom of the bass clef staff to the F above middle C, a high school player can reach the B♭ above middle C, and a professional can reach the D above the C above middle C. Bass trombones also unlock the low register, down to the A well below the staff. This is shown in Figure 5.",
+      { fig: { src:"images/jazz-fig-5.png", num:"Figure 5", title:"Trombone Ranges by Playing Level", alt:"Four bass clef ranges: elementary G2 to F4, high school E2 to B-flat 4, professional E2 to D5, and bass trombone A1 to B-flat 4.", note:"Image generated using Gemini (Google, 2026), based on the ranges given by the Timbre and Orchestration Resource (n.d.)." } },
+
+      { h2:"Harmony and Voicing" },
+      "This course changed my perspective on harmonic and tonal contours and their relationship with melody. This section is broken into three parts: the foundations of harmony, upper extensions, and movement through melodic passages. These ideas can be found across genres and aren’t limited to big band arranging. Interestingly, the course has since been changed to just jazz arranging, so perhaps this information isn’t as useful anymore.",
+
+      { h3:"Foundations" },
+      "I thought I’d start with some early high school knowledge of harmony and work my way up, partly because music often requires you to understand the basics at their deepest level, rather than understanding the most advanced knowledge without embodied experience. So: the relationships between notes are called intervals, and each has a different sound, while a relationship between more than two notes is a chord. Notes and intervals are typically set by scales, which are patterns of notes that repeat. The major scale, the most common scale in Western music, is built from tones and semitones. Two stacked thirds make a triad, and three make a 7th chord. The major scale harmonised in 7ths goes, in order: major 7th, minor 7th, minor 7th, major 7th, dominant 7th, minor 7th, half-diminished 7th, and finally major 7th again. This is because of the internal relationships within the scale. Once we have a chord, we can move each note up or down by octaves; if a different note ends up on the bottom, we call the chord an inversion.",
+
+      { h3:"Upper Extensions" },
+      "As discussed, stacking thirds creates triads, then 7th chords, and we can continue this process: adding another third makes a 9th, then an 11th, and finally a 13th. These are called upper extensions, and they’re often described as the colour notes. With these larger extensions we can start doing some interesting things, such as omitting specific notes, or seeing chords as triads stacked on top of one another. In my experience of writing, big band music treats tonality more like a rubber band: a general pull towards the core features, but with the ability to stretch away from them and create tension for listeners. By the time we get to 13th chords, every single note of the scale is allowed, meaning chords become harmonic zones more than anything.",
+
+      { h3:"Movement Through Passages" },
+      "Enough about what harmony is; what can it do musically? And how do we harmonise melodic lines across passages? Figure 6 shows a pretty simple melody over a basic iii–VI7–ii–V7–I progression in C major. The only two slightly unusual pieces of harmonic information are the C♯s, which are passing notes leading to chord tones on beat one, and the A7, which is a dominant chord rather than a minor chord, acting as a secondary dominant.",
+      { fig: { src:"images/jazz-fig-6.png", num:"Figure 6", title:"A Simple Melody Over a iii–VI7–ii–V7–I Progression in C Major", alt:"A five-bar alto saxophone melody at Swing 140 over Em7, A7, Dm7, G7 and Cmaj7.", note:"Written by the author in Sibelius." } },
+      "A common way to harmonise this is to first harmonise every note that is a chord tone, which would look like Figure 7.",
+      { fig: { src:"images/jazz-fig-7.png", num:"Figure 7", title:"Harmonising the Chord Tones", alt:"The same melody with four-note chords under each melody note that is a chord tone; the other notes are left as single notes.", note:"Written by the author in Sibelius." } },
+      "Notice that the inversions of the chords don’t particularly matter in this context, as the rhythm section will typically provide the harmonic information. There are already problems: seven notes aren’t part of their chord. To help, we can treat them as if they belong to larger extended chords. For example, the second note, a C over the E minor chord, can be heard as the ♭13, so we add the other upper extensions like the 11th, or just use an inversion and leave out some extensions. This is what I mean when I say harmony becomes a bit relative. That leaves us with Figure 8.",
+      { fig: { src:"images/jazz-fig-8.png", num:"Figure 8", title:"Harmonising the Remaining Notes as Upper Extensions", alt:"The melody with nearly every note harmonised, leaving only the C-sharp in bar 3 as a single note.", note:"Written by the author in Sibelius." } },
+      "Awesome, we now have all but one note harmonised. Notice that many of the chord choices weren’t made to spell the best version of the chord, but rather to reduce unpleasant clashes. Take the B on the last beat of bar 2: if I chose to add the A and the G, we’d have three notes crammed within a third, which can be done tastefully but sounds pretty bad in this context. Some notes also tend to matter more, like 3rds and 7ths, as they create the “spelling” and movement of the chord, whereas the 5th and root just add stability, which the bass player should cover anyway. So now, as often happens when writing big band music, there’s one note that frustratingly just doesn’t fit. How can we fix this pesky C♯ over D-7? It’s not a chord tone at all; in fact, it clashes strongly against the C guide tone. There are a few ways to go about this, but in my experience, reharmonising this beat seems like the right call. Using my ‘bag of goodies’ (a term coined by the wonderful Malinda Bryant), I’d rather treat it as a brief chromatic passing C♯7 (sorry, saxophones). That gives us Figure 9.",
+      { fig: { src:"images/jazz-fig-9.png", num:"Figure 9", title:"Reharmonising the C♯ as a Passing C♯7", alt:"Bars 3 to 5 of the harmonised passage, with a C-sharp 7 chord on the last beat of bar 3 leading to G7 and Cmaj7.", note:"Written by the author in Sibelius. Bars 3–5 are shown." } },
+      "Excitingly, we can also spread this passage out into drop 2 voicings, where you take the second-highest note and drop it an octave. Then spread it across the saxophones, add some rhythmic variety and dynamics, write a bari part made mostly of bass notes, and you end up with Figure 10!",
+      { fig: { src:"images/jazz-fig-10.png", num:"Figure 10", title:"The Passage Voiced in Drop 2 Across a Five-Piece Saxophone Section", alt:"A five-bar score for two alto, two tenor and one baritone saxophone, with articulations, triplets and dynamics from piano to forte.", note:"Written by the author in Sibelius." } },
+      "There are so many different voicing styles and ways to move through passages, many of which I’m unaware of. Similar to jazz improvisation, each person has their own “language” that they use to create musical ideas. And look at that: I turned a super basic melody into something that at least looks like music!",
+
+      { h2:"Stylistic Features" },
+      "A big component of jazz is the unique stylistic features that fit within the single genre. Like all big genres, such as rock and pop, it contains dozens of sub-genres. Describing how to write in the style of each and every one of these would take a lifetime and would be a bit boring for uninterested readers. So instead, I’ll describe how I write for genres I don’t know, using a blend of culturally responsible practices, listening and pre-established knowledge.",
+      "We can often love a genre of music before knowing anything about it. As someone with ADHD, I unfortunately find it hard to be bothered learning about history and culture, and any barrier in the creative process can be severely negative. So, in my ever-changing practice as a music teacher and musician, how I quickly learn about another culture or genre changes all the time. I thought I’d learn about boogaloo in 10 minutes and document my process.",
+
+      { h3:"Google the Culture" },
+      "Google is still where I go to find basic information. I always find a five-minute wiki read answers some important questions, like: Should I ethically be writing in this style? What country or countries is this genre from? Who are the big artists? Is there a process required to claim this genre? For example, if someone knew nothing about jazz and wrote a whole jazz piece with no improvisation, I wouldn’t consider it jazz, perhaps a song with jazz influences, and this idea can be found in other genres too. Also, knowing whether a genre exists to tell a deeper story often means you might be better off borrowing its stylistic features without titling your piece as that genre. Anyway, for boogaloo, I see that it’s an Afro-Cuban style of music: a kind of backbeat soul music with Latin rhythms like mambo and son montuno. I then searched for three songs to listen to.",
+
+      { h3:"Listening" },
+      { list:[ "“Bang Bang” – Joe Cuba Sextet", "“I Like It Like That” – Pete Rodriguez", "“(I’ll Be A) Happy Man” – Latin Blues Band" ] },
+      "This is where you begin to really understand a genre. Obviously more than three songs is ideal, and more listening is the best way to learn jazz’s stylistic features, but the clearest shared features stood out instantly: upbeat dance tempos, Latin rhythms, punchy horns, and Spanish and English vocals. From this I can transcribe, or steal, specific ideas and put them into my arrangement.",
+
+      { h3:"Notation" },
+      "In my practice, the process of notating a genre usually involves stealing images online, watching YouTube explainers and transcribing from recordings. For example, if I love the montuno in a song but can’t be bothered figuring it out myself, I’ll search for montuno patterns online and try to find one that fits what I’m going for.",
+
+      { h2:"Structure" },
+      "Structure is an important musical concept (at least according to NESA). Jazz has traditional conventions unique to big band, combo work, jam session etiquette and more. This section discusses jazz standards, combo work, big band and jam sessions, giving a foundational summary of the conventions of jazz forms.",
+      "Jazz standards are tunes that have become so popular within the genre that they’re interwoven with the music itself. They’re typically old American folk and popular songs; however, new ones are still being written to this day (sorry, old heads)! Standards typically have a ‘head’, which is the main melody, with chords below it. The head is usually played at the beginning and end of the tune, with improvised solos in between, in which soloists play over the chords of the head. Standards usually have some form of repetition, with common structures like AABA or ABAC. However, as always, these conventions aren’t strict: many standards have intros and outros, and many have strange forms and interludes between solos. Many also have variations in the chords played underneath, common ways to interpret the melody, original keys and common keys, and much more. Some jazz songs even have entire sections that no one plays because they’re only found in the original. But learning these standards is critical if you want to develop as a jazz musician; in fact, many believe it’s the most important thing to learn.",
+      "Combo work has conventions of its own. If there’s a chart, there’s often an order typically taken, or if you keep playing tunes with others, you may find ‘moments’ you want to repeat, such as a cool cut into a new solo or double time in the B section. One of the foundationally important rules of etiquette is: if there are multiple versions of a tune, discuss it before playing. If two people play in two different keys, it’s not going to be pleasant for the audience. This also includes things like intros, who’s playing the head, and so on.",
+      "Big band structure, however, is completely different. Because of the number of people, structure is clearly delegated to the chart. Usually the composer or arranger writes every section, including who solos. There may be dramatic textural changes, wider dynamic ranges and big shout choruses. There are some interesting choices you can make with this freedom as an arranger, including unique tone colours, extended sections and more. With this choice, however, also comes the need for intense musical sensibility, which I assume comes with time.",
+      "Finally, jam session etiquette is what makes or breaks getting called back to a gig. There are a few rules I’ve picked up over time, partly from frustration with other musicians, and no one is perfect. Here’s the list I’ve learnt:",
+      { list:[
+        "Never call a tune you don’t know.",
+        "Cue clearly when your solo begins and ends.",
+        "Communication is key (point at your head or talk).",
+        "Don’t take 17 choruses on a blues.",
+        "Comp respectfully.",
+        "Signal drum fours and the like clearly.",
+        "People are nice, so don’t try to one-up them.",
+        "Break all of the above rules if you have the experience."
+      ] },
+      "This is just a nice list. I’d also say always have one tune fresh off the dome; it’s always handy, even if it’s not your gig.",
+
+      { h2:"The Compositional Process" },
+      "So now, how do we write a big band chart? I believe composition is personal while also sharing common elements of good practice. Instead of describing exactly how one should compose, I’ll share general tips from the ways I compose, and ideas I’ve gathered through reflection.",
+
+      { h3:"The Plan" },
+      "When planning a big band chart, there are a few things you must consider. First, the affordances and limitations of the group. This concept comes from “The Design of Everyday Things” (Norman, 2013): when working with an external object, a few things are at play, including what the thing is capable of (its affordances) and what it isn’t capable of (its limitations). For the compositions I wrote in this course, I couldn’t write a rock ballad, but I could write for saxophone. This limitation may seem restrictive or contrary to composition, but I believe restriction helps people avoid inaction when creating work.",
+      "Once the task is understood and I’ve realised what I can create, I must make up my mind early about what to create. This includes the style, tempo, the beginnings of the structure, and the direction. I found that writing out stylistic ideas alongside the rubric was best for this process. I’m a bit of a rubric lover, so it helped me plan out what I wanted to create.",
+
+      { h3:"Embodied Cognition and External Knowledge" },
+      "Musical creation requires tools and technologies, ranging from the mental mapping of pitch (audiation) to googling “how to write a drum part”. At the forefront of the creative tools I used were Sibelius, my guitar and Google. While some of these tools have many limitations, the process would have been completely different without them. Notation software is particularly interesting to me, as it seems you can’t be a big band arranger anymore without it. As this tool is used so widely, perhaps we should ask how its mental mapping and affordances change the music we love.",
+
+      { h3:"The Small Tricks" },
+      "There are sets of small tricks and ideas that, over time, develop into mastery of a domain of knowledge, and big band composition is no exception. While many of these approaches and tricks are personal preferences, these are the ones that were particularly impactful for me.",
+      { h4:"Write the Rhythm Section First" },
+      "This one was stolen directly from Andrew, and it really sped up my process of writing for big band. The best approach is to write out a full rhythm section on hidden staves, alongside the parts the actual musicians see. This lets you hear what the rhythm section would play and how it fits under the horn figures. It also helps you make critical choices about the genre and features of your piece, making further choices around the band more sensitive and safer.",
+      { h4:"Don’t Rely on Notation Software" },
+      "While many with stronger ears than me are critical of notation software for pretty much anything except formatting, I generally agree that relying on it can lead you astray when composing for real bands. As a personal anecdote, the final big band chart I wrote and recorded has a vital Harmon-muted trumpet part, and it wasn’t until I put it in front of real players that I noticed it was much quieter and more out of tune than expected.",
+      { h4:"Always Steal and Accept Feedback From Others" },
+      "When dealing with real musicians, people will be more knowledgeable than you, especially about their own instruments, and you should always accept their perspective on how to write a good chart. I often look at guitar music and think, “Does this composer know what a guitar looks like?” and I have no doubt many brass players have looked at my charts and thought the same thing. Also, if a piece sounds exceptionally hip, copy it. Try to find the score or transcribe specific parts; imitation is crucial in this art form.",
+
+      { h2:"Conclusion" },
+      "This article describes a few of the ways I personally see writing for big band, an area I’m sure to keep improving in. Come away from it knowing there are much better composers and arrangers out there. If you’re particularly passionate about the topic, I suggest emailing Andrew Robertson (andrew.robertson@sydney.edu.au). He’s an incredible teacher who taught me everything I needed to know to write this article.",
+
+      { h2:"AI Writing Disclosure" },
+      "This post is my own work. Claude (Anthropic, 2026) was used only to fix up my writing: spelling, grammar and clarity, plus formatting for the blog. Figures 1–5 were generated using Gemini (Google, 2026), and Figures 6–10 were written by me in Sibelius."
+    ], media:[] },
+
   /* ---- KIME: Key Ideas in Music Education ----
      Short write-ups of each weekly reflection; the full reflection lives on the e-portfolio (the "source" link). */
   { id:"kime-1", week:1, subject:"KIME", title:"The Beginning", status:"published", colour:"green", image:"",
@@ -563,6 +689,10 @@ const READINGS = {
 const EXTRA_VIDEOS = [ { label:"YouTube Video", id:"SHBVzhKTlDI" } ];
 
 const BIBLIOGRAPHY = [
+  "Anthropic. (2026). <i>Claude</i> [Large language model]. https://claude.ai",
+  "Google. (2026). <i>Gemini</i> [Large language model]. https://gemini.google.com",
+  "Norman, D. A. (2013). <i>The design of everyday things</i> (Rev. and expanded ed.). Basic Books.",
+  "Timbre and Orchestration Resource. (n.d.). <i>Trombone</i>. https://timbreandorchestration.org/isfee/extreme-orchestration/brass/trombone",
   "Analog Devices. (n.d.). <i>A beginner's guide to digital signal processing (DSP)</i>. https://www.analog.com/en/lp/001/beginners-guide-to-dsp.html",
   "Eyal, N. (2014). <i>Hooked: How to build habit-forming products</i>. Portfolio.",
   "Mayka, K. (2022, November 17). <i>The complexity of simplicity in UI/UX design</i>. Eleken. https://www.eleken.co/blog-posts/the-complexity-of-simplicity-in-ui-ux-design",
@@ -713,7 +843,7 @@ const figure = f => `<figure class="rfig">${f.num?`<figcaption class="rfig-num">
 
 function viewPost(p){
   const same = POSTS.filter(x => x.subject === p.subject), i = same.indexOf(p), prev = same[i-1], next = same[i+1];
-  const body = p.body.length ? `<div class="prose">${p.body.map(t=>t.fig ? figure(t.fig) : `<p>${esc(t)}</p>`).join("")}</div>`
+  const body = p.body.length ? `<div class="prose">${p.body.map(t=>t.fig ? figure(t.fig) : t.h2 ? `<h2>${esc(t.h2)}</h2>` : t.h3 ? `<h3>${esc(t.h3)}</h3>` : t.h4 ? `<h4>${esc(t.h4)}</h4>` : t.list ? `<ul>${t.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(t)}</p>`).join("")}</div>`
     : (p.status==="published" && p.media.length) ? "" : `<div class="soon"><span class="badge paper">Coming soon</span>The written review for ${esc(weekName(p))} is on its way.</div>`;
   const rank = m => m.type==="scores" ? -1 : m.type==="youtube" ? 0 : m.type==="reading" ? 0.5 : m.type==="soon" ? 2 : m.type==="source" ? 3 : 1;
   const lead = p.videoFirst ? p.media.filter(m=>m.type==="youtube") : [];
