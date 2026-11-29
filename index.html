@@ -164,6 +164,7 @@ button.tag[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
 .reading .back,.post .back,.folder .back{display:inline-block;font-family:var(--grotesk);font-size:13px;font-weight:600;text-decoration:none;margin-bottom:var(--s6)}
 .reading h1{max-width:20ch;margin-bottom:var(--s8)}
 .reading .band{margin-top:0}
+.rnote{font-family:var(--grotesk);font-size:12px;color:var(--ink-muted);margin:calc(var(--s8) * -1 + var(--s2)) 0 var(--s8)}
 .rbody{max-width:66ch;margin:var(--s12) auto 0}
 .rbody h2{font-size:28px;line-height:34px;letter-spacing:-.01em;margin:var(--s12) 0 var(--s4)}
 .rbody h2:first-child{margin-top:0}
@@ -707,7 +708,8 @@ const READINGS = {
     "title": "Indigenous Rules of Engagement: The Definitive Guide to First Nations Engagement in Australia",
     "author": "Shannon Best",
     "colour": "green",
-    "image": "",
+    "image": "images/review-indigenous-engagement.jpg",
+    "illustration": true,
     "summary": "Best practice for engaging with Aboriginal and Torres Strait Islander communities, read from an educator’s perspective.",
     "preface": "Before writing, I would like to acknowledge two groups on whose land this information was digested and written. On the train to my girlfriend’s, I look up from this book and see Dharug land, which its Traditional Owners have cherished reciprocally for generations. I write on Gadigal land, both at my home in Redfern and at the Sydney Conservatorium. I acknowledge this is, and always will be, First Nations Country.",
     "sections": [
@@ -785,7 +787,8 @@ const READINGS = {
     "title": "Crucial Conversations: Tools for Talking When Stakes Are High",
     "author": "Kerry Patterson, Joseph Grenny, Ron McMillan and Al Switzler",
     "colour": "orange",
-    "image": "",
+    "image": "images/review-crucial-conversations.jpg",
+    "illustration": true,
     "summary": "Tools for conversations with strong emotions, differing opinions and high stakes, from STATE to clear delegation.",
     "sections": [
       {
@@ -865,7 +868,8 @@ const READINGS = {
     "title": "The Classroom Management Handbook: A Practical Blueprint for Engagement and Behaviour in Your Classroom and Beyond",
     "author": "Mark Dowley and Oliver Lovell",
     "colour": "cyan",
-    "image": "",
+    "image": "images/review-classroom-management.jpg",
+    "illustration": true,
     "summary": "Ten principles, ten tools and five of my own behaviour scripts for a Stage 4 music lesson.",
     "sections": [
       {
@@ -1158,7 +1162,8 @@ const READINGS = {
     "title": "Making Musicians: A Teacher’s Guide to Emotionally Intelligent Music Instruction",
     "author": "Allison Wilkinson",
     "colour": "night",
-    "image": "",
+    "image": "images/review-making-musicians.jpg",
+    "illustration": true,
     "summary": "A neuroscience-informed framework for the emotional side of learning music, best suited to studio teachers.",
     "sections": [
       {
@@ -1241,7 +1246,8 @@ const READINGS = {
     "title": "Make It Stick: The Science of Successful Learning",
     "author": "Peter C. Brown, Henry L. Roediger III and Mark A. McDaniel",
     "colour": "orange",
-    "image": "",
+    "image": "images/review-make-it-stick.jpg",
+    "illustration": true,
     "summary": "Why rereading fails and what works instead: retrieval, spacing, interleaving and elaboration.",
     "sections": [
       {
@@ -1290,7 +1296,8 @@ const READINGS = {
     "title": "Actualized Teamwork: Unlocking the Culture Code for Optimal Performance",
     "author": "William L. Sparks",
     "colour": "cyan",
-    "image": "",
+    "image": "images/review-actualized-teamwork.jpg",
+    "illustration": true,
     "summary": "Three leadership archetypes, their shadows, and nine components of actualised leadership.",
     "sections": [
       {
@@ -1340,7 +1347,8 @@ const READINGS = {
     "title": "The 7 Habits of Highly Effective People",
     "author": "Stephen R. Covey",
     "colour": "green",
-    "image": "",
+    "image": "images/review-seven-habits.jpg",
+    "illustration": true,
     "summary": "Covey’s seven habits, from being proactive to sharpening the saw, and what stuck with me.",
     "sections": [
       {
@@ -1564,7 +1572,7 @@ function folderCard(f){
 }
 function reviewCard(id){
   const r = READINGS[id];
-  const media = r.image ? `<img class="duo" src="${esc(r.image)}" alt="">` : ART[r.from] ? weekArt({id:r.from, colour:r.colour}, 0) : motif(Object.keys(READINGS).indexOf(id)+1, r.colour);
+  const media = r.image ? `<img class="${r.illustration?"illus":"duo"}" src="${esc(r.image)}" alt="">` : ART[r.from] ? weekArt({id:r.from, colour:r.colour}, 0) : motif(Object.keys(READINGS).indexOf(id)+1, r.colour);
   return `<a class="card" href="#${id}">
     <div class="media bg-${r.colour}">${media}</div>
     <div class="head"><h3 class="title">${esc(r.title)}</h3><span class="figure">${esc(r.kicker)}</span></div>
@@ -1641,7 +1649,7 @@ function viewReading(r, id){
     ${from?`<a class="back" href="#${from.id}">← ${esc(weekName(from))}: ${esc(from.title)}</a>`:`<a class="back" href="#home">← All posts</a>`}
     <div class="kicker"><span>${esc(r.kicker)}</span><span class="badge ${r.colour==="orange"?"orange":r.colour==="green"?"green":""}">${esc(r.author)}</span></div>
     <h1>${esc(r.title)}</h1>
-    ${r.image?`<div class="band bg-${r.colour}"><img class="duo" src="${esc(r.image)}" alt="" style="object-position:50% 46%"></div>`:`<div class="band bg-${r.colour}"><svg class="band-art" viewBox="0 0 280 280" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">${ART[r.from]||motif(Object.keys(READINGS).indexOf(id)+1, r.colour).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg></div>`}
+    ${r.image?`<div class="band bg-${r.colour}"><img class="${r.illustration?"illus":"duo"}" src="${esc(r.image)}" alt="" style="object-position:50% 46%"></div>${r.illustration?`<p class="rnote">Illustration generated using Gemini (Google, 2026).</p>`:""}`:`<div class="band bg-${r.colour}"><svg class="band-art" viewBox="0 0 280 280" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">${ART[r.from]||motif(Object.keys(READINGS).indexOf(id)+1, r.colour).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg></div>`}
     ${r.preface?`<p class="rpreface">${esc(r.preface)}</p>`:""}
     <div class="rbody">${sec}</div>
     ${from?`<nav class="pager" aria-label="Back"><a href="#${from.id}"><small>← Back to ${esc(weekName(from))}</small><b>${esc(from.title)}</b></a><span></span></nav>`:""}
