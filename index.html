@@ -1479,7 +1479,7 @@ const ART = {
   "week-8": `${[[60,50,90,110],[90,110,160,60],[160,60,230,100],[90,110,170,150],[170,150,230,100],[160,60,170,150]].map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${N}" stroke-width="5"/>`).join("")}${[[60,50,N],[90,110,P],[160,60,N],[230,100,O],[170,150,P]].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="${f===O?20:14}" fill="${f}"/>`).join("")}`,
   "week-9": `${[0,1,2,3].map(r=>[0,1,2,3,4,5,6,7].map(c=>{const on=[[1,0,0,0,1,0,0,0],[0,0,1,0,0,0,1,0],[1,1,0,1,1,0,1,1],[0,0,0,1,0,0,1,0]][r][c];const f=on?[O,G,C,P][r]:D;return `<rect x="${24+c*30}" y="${24+r*30}" width="24" height="20" rx="10" fill="${f}"/>`}).join("")).join("")}`,
   "week-11": `<path d="M150 40 a60 60 0 0 1 0 120 z" fill="${O}"/><path d="M196 70 a60 60 0 0 0 0 120 z" fill="${G}"/><rect x="40" y="40" width="70" height="16" rx="8" fill="${N}"/><rect x="40" y="64" width="46" height="16" rx="8" fill="${P}"/>`,
-  "week-12": `<line x1="40" y1="240" x2="250" y2="40" stroke="${N}" stroke-width="12" stroke-linecap="round"/>${[[40,240,P],[110,173,O],[180,107,C],[250,40,N]].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="${f===N?20:15}" fill="${f}"/>`).join("")}<rect x="150" y="196" width="100" height="16" rx="8" fill="${N}"/><rect x="186" y="220" width="64" height="16" rx="8" fill="${P}"/>`
+  "week-12": `<line x1="140" y1="215" x2="250" y2="40" stroke="${N}" stroke-width="12" stroke-linecap="round"/>${[[140,215,P],[177,157,O],[213,98,C],[250,40,N]].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="${f===N?20:15}" fill="${f}"/>`).join("")}<rect x="30" y="40" width="100" height="16" rx="8" fill="${N}"/><rect x="30" y="66" width="64" height="16" rx="8" fill="${P}"/>`
 };
 function weekArt(p, i){
   if (!ART[p.id]) return motif(p.week || i, p.colour);
@@ -1487,6 +1487,7 @@ function weekArt(p, i){
 }
 
 const markOf = p => p.week != null ? p.week : (p.mark || "·");
+const numeral = p => (p.image && p.week == null) ? "" : `<span class="numeral">${markOf(p)}</span>`; // photo-led projects show no mark
 
 function badgeFor(p){
   if (p.status !== "published") return `<span class="badge paper">Coming soon</span>`;
@@ -1497,8 +1498,8 @@ function badgeFor(p){
 function card(p, i){
   const col = p.colour || COLOURS[i % 4];
   const media = p.image
-    ? `<img class="duo" src="${esc(p.image)}" alt=""><span class="numeral">${markOf(p)}</span>`
-    : `${weekArt(p, i)}<span class="numeral">${markOf(p)}</span>`;
+    ? `<img class="duo" src="${esc(p.image)}" alt="">${numeral(p)}`
+    : `${weekArt(p, i)}${numeral(p)}`;
   return `<a class="card" href="#${p.id}">
     <div class="media bg-${col}">${media}${badgeFor(p)?`<span class="badge-wrap">${badgeFor(p).replace('class="badge','class="badge')}</span>`:""}</div>
     <div class="head"><h3 class="title">${esc(p.title)}</h3><span class="figure">${esc(weekName(p))}</span></div>
@@ -1618,7 +1619,7 @@ function viewPost(p){
   const leadBlock = lead.length ? `<div class="blocks lead">${lead.map(m=>mediaBlock(m, p.colour)).join("")}</div>` : "";
   const media = ordered.length ? `<div class="blocks">${ordered.map((m,k)=>mediaBlock(m, k ? COLOURS[(COLOURS.indexOf(p.colour)+1)%4] : p.colour)).join("")}</div>` : "";
   return `<article class="post"><div class="wrap">
-    <div class="band bg-${p.colour}">${p.image?`<img class="duo" src="${esc(p.image)}" alt="">`:`<svg class="band-art" viewBox="0 0 280 280" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">${ART[p.id]||""}</svg>`}<span class="numeral">${markOf(p)}</span></div>
+    <div class="band bg-${p.colour}">${p.image?`<img class="duo" src="${esc(p.image)}" alt="">`:`<svg class="band-art" viewBox="0 0 280 280" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">${ART[p.id]||""}</svg>`}${numeral(p)}</div>
     ${fol?`<a class="back" href="#${fol.id}">← ${esc(fol.name)}</a>`:`<a class="back" href="#home">← All posts</a>`}
     <div class="kicker"><span>${esc(weekName(p))}</span>${badgeFor(p)}</div>
     <h1>${esc(p.title)}</h1>
