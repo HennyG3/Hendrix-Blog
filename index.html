@@ -48,6 +48,11 @@ h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
 
 /* masthead */
 .mast .wrap{padding-block:var(--s6) var(--s12)}
+.folder .wrap{padding-block:var(--s8) var(--s16)}
+.folder h1{font-size:clamp(40px,7vw,88px);line-height:.98;letter-spacing:-.03em;max-width:16ch}
+.folder .lede{font-size:17px;line-height:27px;color:var(--ink-muted);margin:var(--s4) 0 var(--s8);max-width:60ch}
+.home-label{font-family:var(--grotesk);font-size:13px;font-weight:600;margin:var(--s8) 0 var(--s3)}
+.folder-art{position:absolute;inset:0;width:100%;height:100%}
 .display{font-size:clamp(64px,14.2vw,184px);line-height:.92;letter-spacing:-.035em;font-weight:600;margin-left:-.04em}
 .intro{max-width:960px;margin:var(--s8) auto 0;font-size:17px;line-height:27px;text-align:justify;hyphens:auto}
 .intro b{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -156,7 +161,7 @@ button.tag[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
 .readlink .rl-sum{font-size:15px;line-height:22px;max-width:52ch}
 .readlink .rl-go{margin-top:auto;align-self:flex-start;font-family:var(--grotesk);font-weight:600;font-size:15px;background:var(--paper-raised);color:var(--ink);border-radius:var(--r-pill);padding:var(--s2) var(--s4)}
 .readlink:hover .rl-go{background:var(--ink);color:var(--paper)}
-.reading .back{display:inline-block;font-family:var(--grotesk);font-size:13px;font-weight:600;text-decoration:none;margin-bottom:var(--s6)}
+.reading .back,.post .back,.folder .back{display:inline-block;font-family:var(--grotesk);font-size:13px;font-weight:600;text-decoration:none;margin-bottom:var(--s6)}
 .reading h1{max-width:20ch;margin-bottom:var(--s8)}
 .reading .band{margin-top:0}
 .rbody{max-width:66ch;margin:var(--s12) auto 0}
@@ -245,7 +250,7 @@ img.duo{filter:grayscale(1) contrast(1.25) brightness(1.08);mix-blend-mode:multi
    EMBED_MODE: "embed" plays YouTube and interactive sites on the page (your own host).
                "link" shows cards that open them in a new tab (the Claude-hosted page).
    Photos: a file path or URL, e.g. "images/about.jpg". Empty = a brand-colour block.
-   Posts: one object per post. "subject" groups posts; a second subject adds a filter.
+   Posts: one object per post. "subject" puts weekly posts in a folder; standalone:true shows a post on its own on the home page.
    colour: "orange" | "green" | "cyan" | "night" — the card's block colour.
    ============================================================ */
 const EMBED_MODE = "embed";
@@ -347,7 +352,7 @@ const POSTS = [
       { fig: { src:"images/capability-complexity-line.svg", num:"Figure 1", title:"My Proposed Relationship Between Capability and Interface Complexity in Creative-Specific Software", alt:"A straight line rising from super simple, with low capability and low interface complexity, to super complex, with high capability and high interface complexity.", note:"A proposal by the author, informally reasoned rather than measured. Each step up in capability is shown as costing an equal step up in interface complexity." } },
       "A really cool blog to read on this is “The Complexity of Simplicity in UI/UX Design” (Mayka, 2022), which describes ways to make a UI as simple to use as possible while still maintaining lots of complexity."
     ], media:[] },
-  { id:"the-project", week:null, mark:"★", label:"Final Project", pin:true, videoFirst:true, subject:"Technology in Music Education", title:"The Project", status:"published", colour:"orange", image:"images/music-controller-blueprint.jpg",
+  { id:"the-project", week:null, mark:"★", label:"Final Project", standalone:true, videoFirst:true, subject:"Technology in Music Education", title:"The Project", status:"published", colour:"orange", image:"images/music-controller-blueprint.jpg",
     tags:["Final project","Raspberry Pi","MIDI","AI"],
     body:[
       "This is a YouTube video explaining my tech project. After my presentation, I was given some areas of feedback to keep working on, the main one being: “How could a teacher use this?” I’ve thought a lot about how this could be brought into the classroom. While I genuinely think it has incredible possibilities for giving students an easy way into music, the economic incentives aren’t there, especially for individual music teachers without economies of scale. Perhaps open source and incredible Chinese manufacturing could make this a unique, paradigm-shifting moment, in which ‘vibe-coded’ musical experiences could be added for students. Or perhaps, as LLMs lower the intelligence bottleneck, market forces will respond by lowering the costs of 3D printing, customisable chip manufacturing and other resources. This is why I’ve come to the conclusion that, despite the current move away from laptops, MIDI controllers running through HTML files seem to be the way forward.",
@@ -360,7 +365,7 @@ const POSTS = [
     media:[ { type:"youtube", label:"YouTube Video", id:"bCB4oluplpA" }, { type:"reading", id:"review-hooked" } ] },
 
   /* ---- Harmony and Arranging ---- */
-  { id:"jazz-arranging", week:null, mark:"♭", label:"Guide", videoFirst:true, subject:"Harmony and Arranging", title:"Jazz Arranging (Big Band)", status:"published", colour:"cyan", image:"images/big-band-rehearsal-bw-1.jpg",
+  { id:"jazz-arranging", week:null, mark:"♭", label:"Guide", standalone:true, videoFirst:true, subject:"Harmony and Arranging", title:"Jazz Arranging (Big Band)", status:"published", colour:"cyan", image:"images/big-band-rehearsal-bw-1.jpg",
     tags:["Big band","Arranging","Harmony","Sibelius"],
     body:[
       "This post captures the work done in the final semester of Harmony and Arranging. As the last of four semesters, it also explains how foundational jazz arrangements work and how they could be brought into classroom teaching. It follows two assignments: the mid-semester vocal arrangement and the do-what-you-want big band arrangement. Along the way, it covers smaller skills and ideas from the course, compositional workflows in notation software, jazz-specific arranging styles, and writing music that is easy for players to understand. This isn’t a week-by-week blog, but rather a guide and map of what I’ve learnt over the past two years and how I see specific ideas. All the ideas presented were learnt through curriculum designed at the Sydney Conservatorium of Music by Andrew Robertson and others.",
@@ -487,91 +492,91 @@ const POSTS = [
 
   /* ---- KIME: Key Ideas in Music Education ----
      Short write-ups of each weekly reflection; the full reflection lives on the e-portfolio (the "source" link). */
-  { id:"kime-1", week:1, subject:"KIME", title:"The Beginning", status:"published", colour:"green", image:"",
+  { id:"kime-1", week:1, subject:"Key Ideas in Music Education", title:"The Beginning", status:"published", colour:"green", image:"",
     tags:["Aural vocal approach","Singing"],
     body:[
       "KIME (Key Ideas in Music Education) looks at ways of teaching music to students of every age, language and culture. Our first lesson introduced the aural vocal approach: a multi-modal method that combines singing rhythms, hand movements, imitation and repetition, building gradually towards more complex material.",
       "The teacher sang songs in one melody with small adjustments each time. I noticed how this minimal approach helps students reach a flow-like state, because it removes the need to overthink."
     ],
     media:[ { type:"youtube", label:"YouTube Video", id:"81uJZIF9TCs" }, { type:"source", url:"https://sites.google.com/view/hendrix-student-portfolio/weekly-reflections-kime/week-one" } ] },
-  { id:"kime-2", week:2, subject:"KIME", title:"Richard Gill", status:"published", colour:"cyan", image:"",
+  { id:"kime-2", week:2, subject:"Key Ideas in Music Education", title:"Richard Gill", status:"published", colour:"cyan", image:"",
     tags:["Aural vocal approach","Modelling"],
     body:[
       "This week I watched Richard Gill teach a kindergarten class. I was impressed by his memory for names, his fairness, and the way he combines percussion, singing, movement and analysis in one lesson.",
       "The highlights for me were the opening copy task, the tambourine-based aural analysis, and a walking exercise that lets students with different musical strengths all take part. His habit of breaking songs and melodies into small chunks is excellent, and so is his modelling of tasks, his encouragement, and his calm handling of distractions."
     ],
     media:[ { type:"source", url:"https://sites.google.com/view/hendrix-student-portfolio/weekly-reflections-kime/week-two" } ] },
-  { id:"kime-3", week:3, subject:"KIME", title:"Assessment and Musical Readiness", status:"published", colour:"orange", image:"",
+  { id:"kime-3", week:3, subject:"Key Ideas in Music Education", title:"Assessment and Musical Readiness", status:"published", colour:"orange", image:"",
     tags:["Musical readiness","Praxial music education"],
     body:[
       "Musical readiness is a student's developing ability to be musical: coordination, aural awareness and vocal ability. Music education can happen at any age.",
       "We also looked at praxial music education, which treats music as something learned by doing and embodying it, built on values like community, creativity, equality and self-expression. The week finished with an assessment task."
     ],
     media:[ { type:"source", url:"https://sites.google.com/view/hendrix-student-portfolio/weekly-reflections-kime/week-three" } ] },
-  { id:"kime-4", week:4, subject:"KIME", title:"Simple Techniques", status:"published", colour:"night", image:"",
+  { id:"kime-4", week:4, subject:"Key Ideas in Music Education", title:"Simple Techniques", status:"published", colour:"night", image:"",
     tags:["Solfège","Body percussion","Analysis"],
     body:[
       "This lesson built musical readiness through solfège, body percussion, improvisation and musical analysis. Some intervals, like the minor third, are much easier for children to learn, and adding new notes to a scale gradually supports both classroom routines and aural skills.",
       "We also worked with Jessica Wells' Zodiac Animalia, linked to the Personal and Social Capability and Intercultural Understanding general capabilities and the Asia and Australia's Engagement with Asia priority. My takeaway: a structured analysis task built on clear contrasts helps students interpret music without feeling overwhelmed."
     ],
     media:[ { type:"source", url:"https://sites.google.com/view/hendrix-student-portfolio/weekly-reflections-kime/week-four" } ] },
-  { id:"kime-5", week:5, subject:"KIME", title:"The Three R's and Older Beginners", status:"published", colour:"green", image:"",
+  { id:"kime-5", week:5, subject:"Key Ideas in Music Education", title:"The Three R's and Older Beginners", status:"published", colour:"green", image:"",
     tags:["Older beginners","Lesson planning"],
     body:[
       "The aural vocal approach lets older beginners move faster and handle more complex material than children, thanks to longer attention spans, less inhibition and more life experience.",
       "A musical focus is the central intention of a lesson. Karla's five-part lesson plan gives it a shape: a behavioural objective, a review of prior knowledge, the reason for the new learning, reinforcement practice, and a wrap-up. Older learners respond well to structured, segmented content delivered at a brisk pace."
     ],
     media:[ { type:"source", url:"https://sites.google.com/view/hendrix-student-portfolio/weekly-reflections-kime/week-five" } ] },
-  { id:"kime-6", week:6, subject:"KIME", title:"Musical Multi-Literacy", status:"published", colour:"cyan", image:"",
+  { id:"kime-6", week:6, subject:"Key Ideas in Music Education", title:"Musical Multi-Literacy", status:"published", colour:"cyan", image:"",
     tags:["Literacy","Culture"],
     body:[
       "Music literacy is the ability to read, write, interpret and communicate musical ideas, through notation, chord charts and other systems across cultures. It takes time to build, but it gives students strong musical readiness.",
       "Multi-literacy means developing several ways of communicating music so you can adapt. As teachers, we need to recognise our own musical background and avoid staying inside a Western art music framework."
     ],
     media:[ { type:"source", url:"https://sites.google.com/view/hendrix-student-portfolio/weekly-reflections-kime/week-six" } ] },
-  { id:"kime-7", week:7, subject:"KIME", title:"Ta and Ti-Ti", status:"published", colour:"orange", image:"",
+  { id:"kime-7", week:7, subject:"Key Ideas in Music Education", title:"Ta and Ti-Ti", status:"published", colour:"orange", image:"",
     tags:["Rhythm","Learning psychology"],
     body:[
       "Separating beat from rhythm is one of the biggest challenges for beginning musicians. We discussed it alongside an analysis of a multi-lesson unit plan.",
       "I linked this to my Psychology of Learning and Instruction course: schema theory, and building on frameworks students already have, helps them encode new information. Combining phonological and visuospatial information improves retention, because it engages different parts of working memory."
     ],
     media:[ { type:"source", url:"https://sites.google.com/view/hendrix-student-portfolio/weekly-reflections-kime/week-seven" } ] },
-  { id:"kime-8", week:8, subject:"KIME", title:"Behaviour Management in Music Education", status:"published", colour:"night", image:"",
+  { id:"kime-8", week:8, subject:"Key Ideas in Music Education", title:"Behaviour Management in Music Education", status:"published", colour:"night", image:"",
     tags:["Behaviour management","Relationships"],
     body:[
       "An observation at Fort Street Public School, together with my psychology coursework, pushed me to research behaviour management further. Students should feel safe, included, and that they have the ability to learn, and that comes from behaviour management and relationship building.",
       "Engagement, retention and joy should come from within the classroom. I put together nine strategies, including clear expectations, a three-voice approach, directed praise and possibly token economies. Putting them into practice is the harder part."
     ],
     media:[ { type:"source", url:"https://sites.google.com/view/hendrix-student-portfolio/weekly-reflections-kime/week-eight" } ] },
-  { id:"kime-9", week:9, subject:"KIME", title:"Choosing a Song and Writing Parts", status:"published", colour:"green", image:"",
+  { id:"kime-9", week:9, subject:"Key Ideas in Music Education", title:"Choosing a Song and Writing Parts", status:"published", colour:"green", image:"",
     tags:["Arranging","Pentatonic"],
     body:[
       "I asked my dad, a music teacher, for song suggestions and chose a simple pentatonic song he used to sing to me as a child. The melody suited a I–V progression, which made harmonising it straightforward.",
       "I then built a body percussion pattern mixing ta and ti-ti rhythms, which balances simplicity with rhythmic interest."
     ],
     media:[ { type:"source", url:"https://sites.google.com/view/hendrix-student-portfolio/weekly-reflections-kime/week-nine" } ] },
-  { id:"kime-10", week:10, subject:"KIME", title:"Writing and Practising", status:"published", colour:"cyan", image:"",
+  { id:"kime-10", week:10, subject:"Key Ideas in Music Education", title:"Writing and Practising", status:"published", colour:"cyan", image:"",
     tags:["Rehearsal","Teaching a song"],
     body:[
       "I wrote and practised the piece with friends, family and on my own, thinking about its energy, phrasing, endings and how I would teach it. Its two main phrases differ only in the final section, so it's easy to learn by singing it as a whole. The main challenge is coordinating the parts.",
       "My aim is to have fun, not overthink it, and follow the Three R's structure clearly, even though I'm not sure yet how the teaching will go."
     ],
     media:[ { type:"source", url:"https://sites.google.com/view/hendrix-student-portfolio/weekly-reflections-kime/week-ten" } ] },
-  { id:"kime-11", week:11, subject:"KIME", title:"Review of Assessment", status:"published", colour:"orange", image:"",
+  { id:"kime-11", week:11, subject:"Key Ideas in Music Education", title:"Review of Assessment", status:"published", colour:"orange", image:"",
     tags:["Assessment","Reflection"],
     body:[
       "I think the assessment went well, though I lost my place in the script at times and needed stronger awareness of the parts. The third harmony line (so–fa) was hard, because I hadn't practised it enough and it sits outside the pentatonic scale.",
       "Two hours of singing was tiring, which showed me that fitness and pacing matter for music teachers. Overall I came away excited and inspired about becoming a music teacher."
     ],
     media:[ { type:"source", url:"https://sites.google.com/view/hendrix-student-portfolio/weekly-reflections-kime/week-eleven" } ] },
-  { id:"kime-12", week:12, subject:"KIME", title:"Curriculum", status:"published", colour:"night", image:"",
+  { id:"kime-12", week:12, subject:"Key Ideas in Music Education", title:"Curriculum", status:"published", colour:"night", image:"",
     tags:["Curriculum","Literacy","Numeracy"],
     body:[
       "I looked through the Australian Curriculum to see where music fits, and how it shapes my own education and society more broadly, with a focus on literacy and numeracy.",
       "I asked ChatGPT how music education supports literacy and numeracy, but its answer lacked depth, especially on metacognition and working memory. Explaining music's role in these core areas needs a more psychologically grounded understanding."
     ],
     media:[ { type:"source", url:"https://sites.google.com/view/hendrix-student-portfolio/weekly-reflections-kime/week-twelve" } ] },
-  { id:"kime-13", week:13, subject:"KIME", title:"Improvisation with an Aural Approach", status:"published", colour:"green", image:"",
+  { id:"kime-13", week:13, subject:"Key Ideas in Music Education", title:"Improvisation with an Aural Approach", status:"published", colour:"green", image:"",
     tags:["Improvisation","Jazz"],
     body:[
       "This week we improvised over a graph using an aural, vocal approach. I connected it to teaching jazz, which I study as a minor, and to Chad West's research on jazz education, which lines up with the aural approach: sound before symbol, echoing, chunking and collaboration.",
@@ -729,7 +734,7 @@ const WORDS = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","N
 const weekName = p => p.week != null ? "Week " + (WORDS[p.week] || p.week) : (p.label || p.subject);
 const PAGES = [["home","Posts"],["videos","Videos"],["about","About"],["bibliography","Bibliography"]];
 const COLOURS = ["orange","cyan","green","night"];
-let homeTab = "posts", subject = "All";
+let homeTab = "posts";
 const latest = [...POSTS].reverse().find(p => p.status === "published");
 
 const PLAY = `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7.5 4.5-7.5 4.5z"/></svg>`;
@@ -820,15 +825,46 @@ function allVideos(){
   return v;
 }
 
-function subjects(){ return ["All", ...new Set(POSTS.map(p => p.subject))]; }
-function filterBar(){
-  const s = subjects(); if (s.length < 3) return "";
-  return `<div class="bar" role="group" aria-label="Subject">${s.map(x=>`<button class="tag" data-subject="${esc(x)}" aria-pressed="${x===subject}">${esc(x)}</button>`).join("")}</div>`;
+function subjects(){ return [...new Set(POSTS.map(p => p.subject))]; }
+// Folders: one per subject of the weekly (non-standalone) posts
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const FOLDER_ORDER = ["Key Ideas in Music Education","Technology in Music Education"];
+const FOLDER_COLOURS = { "Key Ideas in Music Education":"green", "Technology in Music Education":"orange" };
+const FOLDERS = [...new Set(POSTS.filter(p => !p.standalone).map(p => p.subject))]
+  .sort((a,b) => (FOLDER_ORDER.indexOf(a)+1||99) - (FOLDER_ORDER.indexOf(b)+1||99))
+  .map(name => ({ id:"folder-" + slug(name), name, colour:FOLDER_COLOURS[name]||"cyan", posts:POSTS.filter(p => !p.standalone && p.subject===name) }));
+const folderOf = p => p.standalone ? null : FOLDERS.find(f => f.name === p.subject);
+function folderCard(f){
+  const sheets = [P, f.colour==="green"?C:G, N].map((c,k)=>`<rect x="${46+k*14}" y="${70+k*16}" width="170" height="130" rx="10" fill="${c}" stroke="${N}" stroke-width="3"/>`).join("");
+  const art = `<svg class="folder-art" viewBox="0 0 280 280" aria-hidden="true">${sheets}<path d="M30 118h70l14-16h136v138H30z" fill="${N}"/></svg>`;
+  return `<a class="card" href="#${f.id}">
+    <div class="media bg-${f.colour}">${art}<span class="numeral" style="color:#f7f3ec">${f.posts.length}</span></div>
+    <div class="head"><h3 class="title">${esc(f.name)}</h3><span class="figure">Folder</span></div>
+    <p class="meta">${f.posts.length} weekly posts</p>
+    <div class="tags"><span class="tag">Week ${f.posts[0].week}–${f.posts[f.posts.length-1].week}</span></div></a>`;
+}
+function reviewCard(id){
+  const r = READINGS[id];
+  const media = r.image ? `<img class="duo" src="${esc(r.image)}" alt="">` : weekArt({id:r.from, colour:r.colour}, 0);
+  return `<a class="card" href="#${id}">
+    <div class="media bg-${r.colour}">${media}</div>
+    <div class="head"><h3 class="title">${esc(r.title)}</h3><span class="figure">${esc(r.kicker)}</span></div>
+    <p class="meta">${esc(r.author)}</p>
+    <div class="tags"><span class="tag">Book review</span></div></a>`;
 }
 function homeGrid(){
   if (homeTab === "videos") return `<div class="grid flush blocks-grid">${allVideos().map(v=>mediaBlock(v.m,v.c).replace('class="block"','class="card block"')).join("")}</div>`;
-  const list = POSTS.filter(p => subject==="All" || p.subject===subject).sort((a,b) => !!b.pin - !!a.pin); // pinned posts first
-  return `${filterBar()}<div class="grid${filterBar()?"":" flush"}">${list.map(card).join("")}</div>`;
+  const solo = POSTS.filter(p => p.standalone);
+  return `<p class="home-label">Projects and reviews</p><div class="grid">${solo.map(card).join("")}${Object.keys(READINGS).reverse().map(reviewCard).join("")}</div>
+    <p class="home-label">Folders</p><div class="grid">${FOLDERS.map(folderCard).join("")}</div>`;
+}
+function viewFolder(f){
+  return `<section class="folder"><div class="wrap">
+    <a class="back" href="#home">← All posts</a>
+    <h1>${esc(f.name)}</h1>
+    <p class="lede">${f.posts.length} weekly posts, in order.</p>
+    <div class="grid">${f.posts.map(card).join("")}</div>
+  </div></section>`;
 }
 
 function gallery(list, kind){
@@ -853,7 +889,7 @@ function viewHome(){
 const figure = f => `<figure class="rfig">${f.num?`<figcaption class="rfig-num">${esc(f.num)}</figcaption>`:""}<figcaption class="rfig-title">${esc(f.title)}</figcaption><img src="${esc(f.src)}" alt="${esc(f.alt||f.title)}" loading="lazy"><figcaption><i>Note.</i> ${esc(f.note)}</figcaption></figure>`;
 
 function viewPost(p){
-  const same = POSTS.filter(x => x.subject === p.subject), i = same.indexOf(p), prev = same[i-1], next = same[i+1];
+  const fol = folderOf(p), same = fol ? fol.posts : [p], i = same.indexOf(p), prev = same[i-1], next = same[i+1];
   const body = p.body.length ? `<div class="prose">${p.body.map(t=>t.fig ? figure(t.fig) : t.h2 ? `<h2>${esc(t.h2)}</h2>` : t.h3 ? `<h3>${esc(t.h3)}</h3>` : t.h4 ? `<h4>${esc(t.h4)}</h4>` : t.gallery ? `<figure class="photo-spread"><div class="g-grid">${t.gallery.photos.map(g=>`<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">`).join("")}</div>${t.gallery.caption?`<figcaption>${esc(t.gallery.caption)}</figcaption>`:""}</figure>` : t.list ? `<ul>${t.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(t)}</p>`).join("")}</div>`
     : (p.status==="published" && p.media.length) ? "" : `<div class="soon"><span class="badge paper">Coming soon</span>The written review for ${esc(weekName(p))} is on its way.</div>`;
   const rank = m => m.type==="scores" ? -1 : m.type==="youtube" ? 0 : m.type==="reading" ? 0.5 : m.type==="soon" ? 2 : m.type==="source" ? 3 : 1;
@@ -863,6 +899,7 @@ function viewPost(p){
   const media = ordered.length ? `<div class="blocks">${ordered.map((m,k)=>mediaBlock(m, k ? COLOURS[(COLOURS.indexOf(p.colour)+1)%4] : p.colour)).join("")}</div>` : "";
   return `<article class="post"><div class="wrap">
     <div class="band bg-${p.colour}">${p.image?`<img class="duo" src="${esc(p.image)}" alt="">`:`<svg class="band-art" viewBox="0 0 280 280" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">${ART[p.id]||""}</svg>`}<span class="numeral">${markOf(p)}</span></div>
+    ${fol?`<a class="back" href="#${fol.id}">← ${esc(fol.name)}</a>`:`<a class="back" href="#home">← All posts</a>`}
     <div class="kicker"><span>${esc(weekName(p))}</span>${badgeFor(p)}</div>
     <h1>${esc(p.title)}</h1>
     <div class="crumbs" style="margin-top:var(--s6)">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}<span class="tag">${esc(p.subject)}</span></div>
@@ -925,25 +962,24 @@ function render(){
   const id = (location.hash || "#home").slice(1) || "home";
   const post = POSTS.find(p => p.id === id);
   const reading = READINGS[id];
-  const page = (post || reading) ? "home" : (PAGES.some(p => p[0] === id) ? id : "home");
-  $("#app").innerHTML = reading ? viewReading(reading) : post ? viewPost(post)
+  const folder = FOLDERS.find(f => f.id === id);
+  const page = (post || reading || folder) ? "home" : (PAGES.some(p => p[0] === id) ? id : "home");
+  $("#app").innerHTML = folder ? viewFolder(folder) : reading ? viewReading(reading) : post ? viewPost(post)
     : page==="videos" ? viewVideos() : page==="about" ? viewAbout() : page==="bibliography" ? viewBib() : viewHome();
   $("#nav").innerHTML = PAGES.map(([k,l]) => `<a href="#${k}" ${k===page&&!post?'aria-current="page"':""}>${l}</a>`).join("");
   $("#foot").innerHTML =
     `<div><span class="lbl">Pages</span>${PAGES.map(([k,l])=>`<a href="#${k}">${l}</a>`).join("<br>")}</div>` +
-    `<div><span class="lbl">Subject</span>${subjects().slice(1).map(esc).join("<br>")}</div>` +
+    `<div><span class="lbl">Folders</span>${FOLDERS.map(f=>`<a href="#${f.id}">${esc(f.name)}</a>`).join("<br>")}</div>` +
     (SITE.channelUrl?`<div><span class="lbl">YouTube</span><a href="${esc(SITE.channelUrl)}" target="_blank" rel="noopener">${esc(SITE.channelName)}</a></div>`:"") +
     (SITE.email?`<div><span class="lbl">Mail</span><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></div>`:"") +
     `<div><span class="lbl">${esc(SITE.tagline)}</span>${esc(SITE.name)}</div>`;
-  document.title = post ? `${post.title} · ${SITE.name}` : SITE.name;
+  document.title = post ? `${post.title} · ${SITE.name}` : folder ? `${folder.name} · ${SITE.name}` : reading ? `${reading.title} · ${SITE.name}` : SITE.name;
   window.scrollTo(0, 0);
 }
 
 document.addEventListener("click", e => {
   const t = e.target.closest(".tab");
   if (t){ homeTab = t.dataset.tab; document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", b===t)); $("#homegrid").innerHTML = homeGrid(); return; }
-  const c = e.target.closest("button.tag[data-subject]");
-  if (c){ subject = c.dataset.subject; $("#homegrid").innerHTML = homeGrid(); }
 });
 window.addEventListener("hashchange", render);
 render();
