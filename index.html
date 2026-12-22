@@ -99,6 +99,7 @@ button.tag[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
 .prose h4{font-family:var(--grotesk);font-size:15px;line-height:20px;margin:var(--s6) 0 var(--s2)}
 .prose ul{margin:0 0 1em;padding-left:1.3em}
 .prose li{margin:0 0 .35em}
+.prose .inline-go{font-family:var(--grotesk);font-size:15px;font-weight:600}
 .photo-spread{display:block;width:min(1120px,calc(100vw - 32px));margin:var(--s12) 0 var(--s12) 50%;transform:translateX(-50%)}
 .photo-spread .g-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
 .photo-spread img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2;border-radius:var(--r-media);border:1px solid var(--rule)}
@@ -364,9 +365,112 @@ const POSTS = [
       "My first project was Mode of the Day, a vibe-coded website with a gamified LMS that encouraged students to improvise for five minutes a day in different modes. It followed the strategies in Nir Eyal’s book “Hooked: How to Build Habit-Forming Products” (Eyal, 2014), which I reviewed in Week 6 (linked below).",
       "This project also served as a snapshot of just how capable models currently are. As of writing, I’ve found that Claude can now edit MusicXML (MXL) files for Sibelius and write meaningful arrangements. After reading “Co-Existence: The Next Phase of AI” (Mollick, 2026), I have strong fears for most people, and about these capabilities, and I was surprised during the presentations by how much my peers also used this technology.",
       "On another note, this type of project was really effective for me: having so much independence and opportunity made me really motivated, and I’m excited to take what I’ve learned into the holidays, especially around LLMs, motivational theory, UX, economic bottlenecks and much more. This project also really increased my love of blogging. Thanks, Brad, Pete, Caitlin (and I guess James?).",
-      "AI acknowledgement: I used ChatGPT (Astra 6.1; OpenAI, 2026) in this project. The cover image, a concept blueprint of my music controller, was generated with it."
+      "AI acknowledgement: I used ChatGPT (Astra 6.1; OpenAI, 2026a) in this project. The cover image, a concept blueprint of my music controller, was generated with it."
     ],
     media:[ { type:"youtube", label:"YouTube Video", id:"bCB4oluplpA" }, { type:"reading", id:"review-hooked" } ] },
+
+  {
+    "id": "ai-for-music-educators",
+    "week": null,
+    "label": "Article",
+    "standalone": true,
+    "subject": "Technology in Music Education",
+    "title": "AI for Music Educators",
+    "status": "published",
+    "colour": "green",
+    "image": "",
+    "tags": [
+      "AI",
+      "TPACK",
+      "Pedagogy",
+      "Ethics"
+    ],
+    "body": [
+      {
+        "h2": "Introduction"
+      },
+      "Artificial intelligence is at the back of many people’s minds, and this is written for one group of people: music educators. AI has strong educational benefits if used correctly, but if used incorrectly it may do more harm than good. Teachers should be the decision makers for how AI is integrated into their pedagogy. By looking at the capabilities of AI alongside its limitations and risks, teachers can develop an understanding of it and keep learning how to use it pedagogically. This article has two drawbacks: the lack of research on AI’s influence, and how quickly the technology is changing. It’s split into three sections: how teachers should see this technology, how to implement it in the classroom, and how to deal with the ethical concerns.",
+      {
+        "h2": "How to View This Technology"
+      },
+      "AI has improved a lot over the past five years. In that time it has gone from failing middle school maths to producing proposed solutions, still under review, to three Millennium Prize Problems: the Riemann hypothesis (Constantin, 2026), Navier–Stokes (OpenAI, 2026b) and the Birch and Swinnerton-Dyer conjecture (Kakaes, 2026). Terrifyingly, it could also cause mass economic disruption, speed up scientific discovery and much more (Korinek et al., 2026). This technology is already groundbreaking and will only get better.",
+      "Increasingly we are seeing pedagogical possibilities such as AI tutors and shorter admin tasks, alongside risks like cheating and cognitive offloading. Bringing new technologies into the classroom is a complicated system of push and pull and political change. For example, the Minns government recently cut back on technology in NSW public primary schools, ending bring-your-own-device requirements from 2027 and setting limits on screen time (NSW Government, 2026). It would be naive to believe AI would be any different; if anything, its complexities make this more likely. While governments and departments shift their policies and AI labs advance their products, teachers need to understand this technology and how it might affect their teaching.",
+      "Technological advancements find their way into the classroom for two reasons: content change and pedagogical benefits. Content change is when a technology changes how a specific domain of knowledge is done, for example calculators in maths and notation software in music. Pedagogical benefits are generally wider-reaching, and include smart boards, the internet and learning management systems. Interestingly, AI changes both of these areas, so teachers must understand how the technology works alongside how it changes their pedagogy and content. This idea of technology being interrelated with content and pedagogy comes from a model called Technological Pedagogical Content Knowledge, or TPACK (Mishra & Koehler, 2006), which has the aesthetic diagram shown in Figure 1.",
+      {
+        "fig": {
+          "src": "images/tpack-diagram.png",
+          "num": "Figure 1",
+          "title": "The TPACK Framework",
+          "alt": "Three overlapping circles for technological, pedagogical and content knowledge. The overlaps are labelled TPK, TCK and PCK, with TPACK in the centre, all inside a dashed circle labelled Contexts.",
+          "note": "Reproduced by permission of the publisher, © 2012 by tpack.org (http://tpack.org)."
+        }
+      },
+      {
+        "h3": "What Is Artificial Intelligence?"
+      },
+      "Artificial intelligence (AI) refers to computer algorithms designed to complete tasks traditionally done by a human. The most talked-about type is the large language model, found in popular chatbots like ChatGPT, Claude and Gemini (and Copilot, if you’re unlucky enough). These work through natural language processing, in which human language is turned into numbers through tokenisation. During a process called pre-training, tokens are given meaning through more numbers called embeddings, which map each token in a multi-dimensional space. Now that these tokens have semantic meaning, the model learns to predict the next one using transformer layers, which give each embedding the context of the words before it, allowing for more accurate prediction. Machine learning, through a process called gradient descent, drives all of this, and further training on tasks like puzzles gives the models more specialised skills (Raff et al., 2025). For a deeper dive into how these systems work, read my book review of “How Large Language Models Work”.",
+      {
+        "go": "review-llms",
+        "label": "Read my review of How Large Language Models Work"
+      },
+      "The capabilities of these models are large and challenging to scope, but for music education I would say three matter most: written work and summaries; composition and other creative imitation; and coding, including the design of new music-specific tools.",
+      "Written work, through AI tutors, Socratic seminars and plagiarised assessments, has been the biggest change to education so far. Writing has long been viewed as an insight into cognition. While music is a physical subject, written work is still common in our curriculum, and we now need to think carefully about how valid it is as proof of learning.",
+      "Composition is one I wasn’t fully aware of myself. It may come as a surprise that AI can make audio recordings of songs, alongside transcriptions, scores, arrangements and new parts for pieces that already exist, and that much of this can be done with common tools like ChatGPT, Claude and Gemini.",
+      "Finally, coding capabilities have lowered the bar to creating software, allowing for new musical experiences, music-specific learning management systems and the site this very blog is on.",
+      {
+        "h3": "How AI Affects Musical Content"
+      },
+      "Culturally, AI-generated music has attracted backlash and controversy, especially around plagiarism, authenticity and artists’ financial security. It’s also being streamed more and more, with some AI artists receiving millions of streams (Radar Team, 2026). AI tools for music production, digital signal processing and notation are being built into musical experiences in more subtle ways too.",
+      "Personally, I prefer music created by humans, but understanding the discourse around music and AI is important to teach students. I wouldn’t suggest creating a whole unit of work dedicated to AI music, but conversations about AI literacy in music matter, especially regarding plagiarism and academic dishonesty. AI tools could also have strong benefits for teachers. AI arrangements could save hours of admin, which could be dedicated to better pedagogy, and the DAW as an instrument could become easier for students to use if they create the software themselves. An example of this is my launchpad mini project, which I vibe coded on a Raspberry Pi. See the blog below for this project.",
+      {
+        "go": "the-project",
+        "label": "See The Project"
+      },
+      "Musical content unrelated to AI will not go away, just as synthesisers and sampling didn’t remove instruments. But these capabilities will make us question foundational skills like written composition and musical literacy. I believe both are critical to music education and should continue to be taught. There might be changes in music making coming, but current music making will be preserved, and there may be new ways to teach the music we have today through AI.",
+      {
+        "h3": "How AI Affects Musical Pedagogy"
+      },
+      "Musical pedagogy is really different from other subjects. It requires movement, volume, group work and emotional engagement, and it has a rich history of its own pedagogies, like Kodály and Orff. These things aren’t going away, but new opportunities and experiences might emerge. Within Orff, new instruments made for easy improvisation could be designed through programming. Within Kodály, differentiated musical literacy exercises could be developed while keeping the sequential approach. For group performances, there are opportunities to isolate an individual’s audio and give them specific feedback. Learning management systems or notation software can be designed for a class’s specific needs. Excitingly, connecting AI models to these tools through API keys also gives individualised student work the chance to take place.",
+      "There are, however, risks to our pedagogy. Evidence of learning and plagiarism become real questions, especially for take-home tasks. A recent systematic review of AI in higher education found that relying on it uncritically was often associated with cognitive offloading, automation bias and weaker evaluative judgement (Suazo Galdames et al., 2026). It didn’t look at music, but I think the risk carries over to skills that are essential to us, like creativity and decision making, particularly when AI is used for convenience.",
+      {
+        "h2": "Implementing AI in Your Classroom"
+      },
+      "One piece of advice I strongly believe in is to learn by doing: to implement these tools successfully, you should use them yourself first. There is no single approach to using them educationally, and it’s my view that the teacher should decide when the context and usage are appropriate. However, there are some clear dos and don’ts to be aware of. The list below ranges from small bag-of-tricks ideas to larger concepts to consider.",
+      {
+        "h3": "When to Use AI in the Classroom"
+      },
+      {
+        "h4": "When it can replace another technology"
+      },
+      "The coding abilities of AI open up new opportunities for designing programs. For music, this includes alternatives to popular classroom tools like GarageBand and Sibelius. However, always test what you make, and ask the chatbot to double-check it would work in an educational context.",
+      {
+        "h4": "When it can create examples of work"
+      },
+      "Musical examples and demonstrations can be hard to find, but with AI, score excerpts, explanations of musical concepts and images can be created easily. Using AI to give time back to yourself, without risking effective pedagogy, is always useful.",
+      {
+        "h4": "When it reduces admin work"
+      },
+      "With new agents like Muse, Dots and Duet, the admin and scheduling of life has become easier. As someone who has to double-check every email and check my calendar four times a day, having a centralised agent working for me is a blessing. If you’re uncomfortable with AI data collection (personally, I’m not a fan of Meta’s track record), using a chatbot just to write emails, in incognito mode, is still useful.",
+      {
+        "h3": "When Not to Use AI in the Classroom"
+      },
+      {
+        "h4": "When you’re learning"
+      },
+      "Without careful prompting and restrictions, AI just gives you the answers, and reading the correct answer is not how we learn things. Teachers are reflective practitioners. The craft involves quick decision making, and this requires an understanding of core concepts that shouldn’t just be looked up. AI can be helpful for clarifying specific concepts, but it shouldn’t replace teachers’ professional development.",
+      {
+        "h4": "When students replace cognitive work with prompting"
+      },
+      "AI can be useful in the classroom, but it can also let students offload the thinking in a task. Stay aware of this, and of cheating, when designing assessment tasks. (You could even use AI to critically evaluate how open an activity is to cognitive offloading.) Know when a homework task can be cheated on and reduce the chances of it happening, either through more aggressive strategies, like using AI checkers and comparing with previous work, or a more empathetic approach of encouraging students to do the work themselves.",
+      {
+        "h2": "Dealing With Sensitive and Ethical Concerns"
+      },
+      "Among young people like me, AI is controversial, and using it results in backlash. The ethical problems around this technology are enormous. They include plagiarism, environmental destruction, data centres’ impact on communities, existential risks, the creative good, human flourishing, social bonding, harmful external actors and ‘slopification’. For good reason, these concerns will be part of political discourse for many years to come, and they will be why some individual teachers refuse to use this technology.",
+      "I personally find some of these arguments more substantive, like plagiarism, existential risks, social bonding and harmful external actors. Others are more solvable, like water usage, data centres’ impact on communities and slopification. There is less and less conversation about the “uselessness” of these tools, and fears around “AI slop” in the classroom will be less substantiated the better these models get.",
+      "I’m not trying to convince you whether this technology is good or bad. I’m suggesting that individual teachers should make the decision about bringing it into their pedagogy. Personally, the usefulness of this technology outweighs my ethical concerns. But each teacher can make that call, and assuming they understand how it applies to their classroom, I applaud them regardless."
+    ],
+    "media": []
+  },
 
   /* ---- Harmony and Arranging ---- */
   { id:"jazz-arranging", week:null, mark:"♭", label:"Guide", standalone:true, videoFirst:true, subject:"Harmony and Arranging", title:"Jazz Arranging (Big Band)", status:"published", colour:"cyan", image:"images/big-band-rehearsal-bw-1.jpg",
@@ -622,7 +726,7 @@ const READINGS = {
         { p: "In 2017, Google researchers released a landmark machine learning paper, “Attention Is All You Need” (Vaswani et al., 2017). This single paper, combined with NVIDIA's graphics processing units, created the AI boom we are in today. But how? How did one paper carve the path from prediction algorithms to tackling problems as hard as the Navier–Stokes equations? These are the questions the book explores through the transformer." },
         { p: "Transformer models, much like autocorrect, predict tokens, and they come in three types. Encoder-only models create representations of knowledge used to perform tasks. Decoder-only models generate text: they take a partially written document and finish it. Encoder–decoder models take an entire passage of text and generate a corresponding text in response. Most LLMs are decoder-only, including Generative Pre-trained Transformers (GPTs) like ChatGPT and Claude. The following paragraphs explain the four parts of the transformer process (embedding, attention, outputs and un-embedding) alongside the limitations of LLMs and their use cases." },
         { p: "After tokenisation, an LLM has only words that are void of meaning. Embedding is the process of creating “meaning”, allowing models to draw connections between “king” and “queen” and distinctions between tomatoes and Baroque music. An embedding is a list of numbers called a vector, positioned in many dimensions to map semantic “meaning”. This is easiest to picture in three dimensions. A common example is that male and female versions of similar words sit the same distance apart across many roles, as Figure 1.1 shows. Real models use far more dimensions than three: the largest version of GPT-3, for example, used 12,288." },
-        { fig: { src: "images/llm-embeddings.jpg", num: "Figure 1.1", title: "Simplified word embedding relationships", note: "Image generated using ChatGPT (OpenAI, 2026), illustrating Mum–Dad and Queen–King relationships on three-dimensional axes." } },
+        { fig: { src: "images/llm-embeddings.jpg", num: "Figure 1.1", title: "Simplified word embedding relationships", note: "Image generated using ChatGPT (OpenAI, 2026a), illustrating Mum–Dad and Queen–King relationships on three-dimensional axes." } },
         { p: "Now that an LLM has semantic relationships between words, it must “understand” a series of words. Until now these tokens all hold equal weight, and this is where the transformer and its attention mechanism come in. Transformers process sequences of data using self-attention, in which every previous token is statistically weighted for importance. This is where the term “context window” comes from. Self-attention has three key components: the query (what the model is looking for), the key (vectors representing possible matches for the query) and the value (the information passed on when a query and key match). Mathematically, it looks like this:" },
         { eq: "Attention(Q, K, V) = softmax( QKᵀ / √dₖ ) V" },
         { p: "As a music teacher in training who dropped maths in Year 10, I won't try to explain what this means, but it's very pretty to look at. I find it powerful to see an equation that changed the future of society." },
@@ -632,7 +736,7 @@ const READINGS = {
         { p: "Machines don't “learn” the way humans do. Instead, they repeat simple functions billions of times. Two processes drive this: the loss function, which calculates how bad the model is, and gradient descent, the mechanical process that tweaks the numbers in the model to make the loss as small as possible." },
         { p: "A good loss function has three core qualities: it is specific to and correlated with the result we want, it can be computed with reasonable time and data, and it is smooth, so its outputs don't fluctuate wildly. The loss function must know the answer to its question and be able to score how accurate the model's response is. From this score, gradient descent can adjust the model in different ways to reduce the loss." },
         { p: "This process has a core problem of “laziness”: a small step may reduce the loss while a larger step would temporarily increase it, so the model can get stuck. Figure 2.1 shows this as a hypothetical ball-rolling game, where the ball is stuck in a local minimum and needs momentum to reach the global minimum. Optimisers that add momentum, such as Adam (adaptive moment estimation), partly fix this, but even they are limited by the direction of their momentum." },
-        { fig: { src: "images/llm-gradient-descent.jpg", num: "Figure 2.1", title: "Gradient descent and momentum", note: "Image generated using ChatGPT (OpenAI, 2026), illustrating a ball trapped at a local minimum and momentum carrying it toward a global minimum." } },
+        { fig: { src: "images/llm-gradient-descent.jpg", num: "Figure 2.1", title: "Gradient descent and momentum", note: "Image generated using ChatGPT (OpenAI, 2026a), illustrating a ball trapped at a local minimum and momentum carrying it toward a global minimum." } },
         { p: "LLMs are trained to predict tokens across huge datasets. Given “Why did the chicken cross the road? To get to the other …”, the model keeps searching its data for common responses to find the right answer: “side”. This creates a classic alignment problem, because most training data is online content, which is often unreliable and can carry antisocial traits such as racism. It also means that questions built on false assumptions can confuse models. Asked “Why is spaghetti the strongest material?”, a model like GPT-3 would answer seriously. This shows once again how different our cognition is from artificial intelligence, and how hollow its process of creating responses can be." },
         { p: "Because of these limits, companies steer their models towards desirable responses in four ways: curating the training data, altering how the LLM is trained, fine-tuning the LLM on another dataset, and writing extra code afterwards to control its outputs. To keep this short, I'll focus on fine-tuning." },
         { p: "Fine-tuning trains a model further on a smaller, more specific dataset, often using human feedback. This often involves reinforcement learning, a set of techniques that improve a model through trial and error. It is similar to training with a loss function, but it doesn't rely on a strict loss function with known answers. Reinforcement learning has four parts: the agent, a system with an overarching goal; the action, what the agent does to reach that goal; the environment, the place where actions happen and change things; and the reward, a number that quantifies improvement." }
@@ -1424,6 +1528,14 @@ const READINGS = {
 const EXTRA_VIDEOS = [ { label:"YouTube Video", id:"SHBVzhKTlDI" } ];
 
 const BIBLIOGRAPHY = [
+  "Constantin, A. M. (2026, November 23). <i>Lean and Mathlib certify Alpöge’s Claude-assisted Riemann hypothesis proof</i>. The Next Web. https://thenextweb.com/news/lean-mathlib-certify-riemann-hypothesis-proof-alpoge-claude",
+  "Kakaes, K. (2026, December 21). OpenAI claims another Millennium Prize Problem. <i>Quanta Magazine</i>. https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/",
+  "Korinek, A., Jones, C. I., Sacher, S., Cotter, T., & McCrory, P. (2026). <i>Economic scenarios for transformative AI</i> (Working Paper No. 2026-02). The Anthropic Institute. https://assets.claude.com/cf58f84d46a4a76bf5a5b039ac695fba6b80041c.pdf",
+  "Mishra, P., & Koehler, M. J. (2006). Technological pedagogical content knowledge: A framework for teacher knowledge. <i>Teachers College Record, 108</i>(6), 1017–1054. https://doi.org/10.1111/j.1467-9620.2006.00684.x",
+  "NSW Government. (2026, November 8). <i>Turning the page on screens in class as the Minns Labor Government ends ‘Bring Your Own Device’ requirements for public primary schools</i> [Media release]. https://www.nsw.gov.au/ministerial-releases/turning-page-on-screens-class-as-minns-labor-government-ends-bring-your-own-device-requirements-for-public-primary-schools",
+  "OpenAI. (2026b, September 8). <i>On the Navier–Stokes Millennium Prize Problem</i>. https://openai.com/index/navier-stokes-solution/",
+  "Radar Team. (2026, September 28). <i>10 AI country artists getting millions of Spotify streams in 2026</i>. RouteNote. https://routenote.com/radar/10-ai-country-artists-getting-millions-of-spotify-streams-in-2026/",
+  "Suazo Galdames, I. C., Santiesteban Velázquez, M., Saracostti, M., & Chaple Gil, A. M. (2026). Between cognitive offloading and critical autonomy: A systematic review of the epistemic implications of generative AI in higher education. <i>Frontiers in Education, 11</i>, Article 1878665. https://doi.org/10.3389/feduc.2026.1878665",
   "Best, S. (2026). <i>Indigenous rules of engagement: The definitive guide to First Nations engagement in Australia</i>. Big Sky Publishing.",
   "Brown, P. C., Roediger, H. L., III, & McDaniel, M. A. (2014). <i>Make it stick: The science of successful learning</i>. Belknap Press of Harvard University Press.",
   "Covey, S. R. (1989). <i>The 7 habits of highly effective people</i>. Free Press.",
@@ -1439,7 +1551,7 @@ const BIBLIOGRAPHY = [
   "Eyal, N. (2014). <i>Hooked: How to build habit-forming products</i>. Portfolio.",
   "Mayka, K. (2022, November 17). <i>The complexity of simplicity in UI/UX design</i>. Eleken. https://www.eleken.co/blog-posts/the-complexity-of-simplicity-in-ui-ux-design",
   "Mollick, E. (2026). <i>Co-existence: The next phase of AI</i>. Portfolio.",
-  "OpenAI. (2026). <i>ChatGPT</i> [Large language model]. https://chatgpt.com",
+  "OpenAI. (2026a). <i>ChatGPT</i> [Large language model]. https://chatgpt.com",
   "Raff, E., Farris, D., & Biderman, S. (2025). <i>How large language models work</i>. Manning Publications.",
   "Small, C. (1998). <i>Musicking: The meanings of performing and listening</i>. Wesleyan University Press.",
   "van der Schyff, D., Schiavio, A., & Elliott, D. J. (2022). <i>Musical bodies, musical minds: Enactive cognitive science and the meaning of human musicality</i>. MIT Press.",
@@ -1486,6 +1598,7 @@ const ART = {
   "week-8": `${[[60,50,90,110],[90,110,160,60],[160,60,230,100],[90,110,170,150],[170,150,230,100],[160,60,170,150]].map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${N}" stroke-width="5"/>`).join("")}${[[60,50,N],[90,110,P],[160,60,N],[230,100,O],[170,150,P]].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="${f===O?20:14}" fill="${f}"/>`).join("")}`,
   "week-9": `${[0,1,2,3].map(r=>[0,1,2,3,4,5,6,7].map(c=>{const on=[[1,0,0,0,1,0,0,0],[0,0,1,0,0,0,1,0],[1,1,0,1,1,0,1,1],[0,0,0,1,0,0,1,0]][r][c];const f=on?[O,G,C,P][r]:D;return `<rect x="${24+c*30}" y="${24+r*30}" width="24" height="20" rx="10" fill="${f}"/>`}).join("")).join("")}`,
   "week-11": `<path d="M150 40 a60 60 0 0 1 0 120 z" fill="${O}"/><path d="M196 70 a60 60 0 0 0 0 120 z" fill="${G}"/><rect x="40" y="40" width="70" height="16" rx="8" fill="${N}"/><rect x="40" y="64" width="46" height="16" rx="8" fill="${P}"/>`,
+  "ai-for-music-educators": `${[50,74,98,122,146].map(y=>`<rect x="18" y="${y}" width="112" height="4" fill="${N}"/>`).join("")}<ellipse cx="52" cy="124" rx="13" ry="10" fill="${N}"/><rect x="61" y="66" width="4" height="58" fill="${N}"/><ellipse cx="96" cy="100" rx="13" ry="10" fill="${O}"/><rect x="105" y="42" width="4" height="58" fill="${N}"/>${[[130,52,190,40],[130,100,190,40],[130,100,190,100],[130,148,190,160],[130,100,190,160],[190,40,246,100],[190,100,246,100],[190,160,246,100]].map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${N}" stroke-width="5"/>`).join("")}${[[190,40,P],[190,100,C],[190,160,P],[246,100,O]].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="15" fill="${f}" stroke="${N}" stroke-width="5"/>`).join("")}`,
   "week-12": `<line x1="140" y1="215" x2="250" y2="40" stroke="${N}" stroke-width="12" stroke-linecap="round"/>${[[140,215,P],[177,157,O],[213,98,C],[250,40,N]].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="${f===N?20:15}" fill="${f}"/>`).join("")}<rect x="30" y="40" width="100" height="16" rx="8" fill="${N}"/><rect x="30" y="66" width="64" height="16" rx="8" fill="${P}"/>`
 };
 function weekArt(p, i){
@@ -1494,7 +1607,7 @@ function weekArt(p, i){
 }
 
 const markOf = p => p.week != null ? p.week : (p.mark || "·");
-const numeral = p => (p.image && p.week == null) ? "" : `<span class="numeral">${markOf(p)}</span>`; // photo-led projects show no mark
+const numeral = p => p.week == null ? "" : `<span class="numeral">${markOf(p)}</span>`; // only weekly posts show a number
 
 function badgeFor(p){
   if (p.status !== "published") return `<span class="badge paper">Coming soon</span>`;
@@ -1582,7 +1695,7 @@ function reviewCard(id){
 function homeGrid(){
   if (homeTab === "videos") return `<div class="grid flush blocks-grid">${allVideos().map(v=>mediaBlock(v.m,v.c).replace('class="block"','class="card block"')).join("")}</div>`;
   const solo = POSTS.filter(p => p.standalone);
-  return `<p class="home-label">Projects</p><div class="grid">${solo.map(card).join("")}</div>
+  return `<p class="home-label">Projects and articles</p><div class="grid">${solo.map(card).join("")}</div>
     <p class="home-label">Book reviews</p><div class="grid">${Object.keys(READINGS).reverse().map(reviewCard).join("")}</div>
     <p class="home-label">Folders</p><div class="grid">${FOLDERS.map(folderCard).join("")}</div>`;
 }
@@ -1618,7 +1731,7 @@ const figure = f => `<figure class="rfig">${f.num?`<figcaption class="rfig-num">
 
 function viewPost(p){
   const fol = folderOf(p), same = fol ? fol.posts : [p], i = same.indexOf(p), prev = same[i-1], next = same[i+1];
-  const body = p.body.length ? `<div class="prose">${p.body.map(t=>t.fig ? figure(t.fig) : t.h2 ? `<h2>${esc(t.h2)}</h2>` : t.h3 ? `<h3>${esc(t.h3)}</h3>` : t.h4 ? `<h4>${esc(t.h4)}</h4>` : t.gallery ? `<figure class="photo-spread"><div class="g-grid">${t.gallery.photos.map(g=>`<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">`).join("")}</div>${t.gallery.caption?`<figcaption>${esc(t.gallery.caption)}</figcaption>`:""}</figure>` : t.list ? `<ul>${t.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(t)}</p>`).join("")}</div>`
+  const body = p.body.length ? `<div class="prose">${p.body.map(t=>t.fig ? figure(t.fig) : t.h2 ? `<h2>${esc(t.h2)}</h2>` : t.h3 ? `<h3>${esc(t.h3)}</h3>` : t.h4 ? `<h4>${esc(t.h4)}</h4>` : t.gallery ? `<figure class="photo-spread"><div class="g-grid">${t.gallery.photos.map(g=>`<img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">`).join("")}</div>${t.gallery.caption?`<figcaption>${esc(t.gallery.caption)}</figcaption>`:""}</figure>` : t.go ? `<p class="inline-go"><a href="#${esc(t.go)}">${esc(t.label)} →</a></p>` : t.list ? `<ul>${t.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(t)}</p>`).join("")}</div>`
     : (p.status==="published" && p.media.length) ? "" : `<div class="soon"><span class="badge paper">Coming soon</span>The written review for ${esc(weekName(p))} is on its way.</div>`;
   const rank = m => m.type==="scores" ? -1 : m.type==="youtube" ? 0 : m.type==="reading" ? 0.5 : m.type==="soon" ? 2 : m.type==="source" ? 3 : 1;
   const lead = p.videoFirst ? p.media.filter(m=>m.type==="youtube") : [];
